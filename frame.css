@@ -1,0 +1,36 @@
+/* frame.css: the orange "asks you" frame, the lit pane's sheet.
+ *
+ * Every rule here names `section.tn-pane.look-lit`. Tern never gives a pane that class, so as a
+ * manifest sheet (desk and phone) this file lights nothing. The window half (commands.luau)
+ * reads this file and installs it again as sheet `frame-lit`, once per lit pane, with
+ * `section.tn-pane.look-lit` written as `section.tn-pane:nth-of-type(K)`, K the pane's place in
+ * `cx.session:panes()`. The phone runs no window half, so the phone shows no frame.
+ *
+ * `--look-frame` carries the frame's color to frames.css, which draws every pane's frame in
+ * var(--look-frame, <the frame color>); `--look-frame-corner` carries the brackets' color.
+ *
+ * frames.css draws every pane's frame line as `box-shadow: inset 0 0 0 1px var(--look-frame)
+ * !important`, so this box-shadow is `!important` too, and wins on the lit pane by its more
+ * specific selector (`section.tn-pane:nth-of-type(K)` once written): it carries that frame line
+ * first, then the warm inner glow. No border-color is set: Tern's pane section has no border
+ * width, so a border color draws nothing.
+ *
+ * The frame line is 4/3 CSS px wide: two device pixels at a 150 % screen scale, where a 1 px line
+ * draws one. A resolution media rule drew no change through Tern's sheet road, so the width is in
+ * the rule itself. The 1 px inner line and the top light stay under it, one warm band.
+ */
+.tn-stage > section.tn-pane.look-lit {
+  --look-frame: rgba(255, 138, 76, 0.55) !important;
+  --look-frame-corner: #ffb27a !important;
+  box-shadow: inset 0 0 0 1.3333px var(--look-frame), inset 0 0 0 1px rgba(255, 138, 76, 0.16),
+    inset 0 0 70px rgba(255, 106, 61, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+}
+/* Tern's focus stroke on the lit pane draws nothing. frames.css colors it var(--look-frame, ...),
+ * so on the lit pane it would take the lit color 2 CSS px under the frame line: a second warm row
+ * where the frame has one. Each selector here is frames.css's own focus-stroke selector with the
+ * lit mark added, so it is the more specific one once the mark is written as `:nth-of-type(K)`. */
+.tn-stage > section.tn-pane.look-lit.multi:is(.on, .was):not(.headed) > .tn-body::before,
+.tn-stage > section.tn-pane.look-lit.headed.multi:is(.on, .was) .tn-head::before,
+.tn-stage > section.tn-pane.look-lit.pip-focus .tn-head::before {
+  background: transparent !important;
+}

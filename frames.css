@@ -1,0 +1,632 @@
+/* AI Event Rings: the frames, the bars and the sheets.
+   A manifest `styles` sheet: Tern applies it with no code running, on the desk and on the phone.
+   It changes colors, frames, places and case only. It sets no word of Tern's: every `content`
+   below is empty, no rule uses small caps, and the capitals are a text transform on Tern's own
+   letters.
+   Colors come from the theme file (theme/ai-event-rings.css) where it holds them. Every internal
+   Tern selector used here is listed in selectors.json with what a person sees if Tern renames it.
+
+   The frame color travels in one custom property, --look-frame: every pane's frame is drawn in
+   var(--look-frame, <the frame color>), and frame.css sets it on the lit pane. */
+
+:root {
+  /* the plugin owns its accent, because the theme file never reaches the phone and Tern's own
+     accent there is its own; keep it equal to the theme file's --accent */
+  --look-accent: #ff6a3d;                    /* the accent */
+  --look-line: rgba(255, 255, 255, 0.075);   /* the hairlines */
+  --look-line2: rgba(255, 255, 255, 0.16);   /* the cut corners' edge */
+  --look-bracket: rgba(255, 150, 90, 0.85);  /* the corner brackets */
+  --look-chrome: rgba(10, 11, 16, 0.5);      /* the tab bar and widget bar over glass */
+  --look-sheet: rgba(33, 32, 37, 0.94);      /* a floating sheet's ground */
+  --look-sel: rgba(255, 106, 61, 0.1);       /* a picked row */
+  --look-cut: 14px;                          /* a pane's cut corner */
+  --look-cut-s: 8px;                         /* a card's or a small sheet's cut corner */
+  /* Tern's own two-stop gradient (its buttons, marks and picked-row strokes) is blue by default,
+     and the theme file does not set it; the look draws it accent to amber. Its focus stroke on a
+     pane takes the frame line's neutral instead (below): orange marks only the lit pane. */
+}
+:root,
+body {
+  /* Tern's own accent uses (the phone's selected session row, its dot, the "1/9" chip) follow
+     the look's, with or without the theme file */
+  --accent: var(--look-accent) !important;
+  --a1: var(--look-accent) !important;
+  --a2: var(--warn) !important;
+  --grad: linear-gradient(135deg, var(--a1), var(--a2)) !important;
+  --modal-dim: rgba(4, 5, 8, 0.4) !important;  /* the scrim under the palette, the close question and Settings */
+  /* Tern's own accent fill and ink (its switches on, its eyebrows and checks) are blue and the
+     theme file sets neither: both take the look's accent. */
+  --accent-fill: var(--look-accent) !important;
+  --accent-ink: var(--look-accent) !important;
+}
+
+/* ---------------------------------------------------------------- the panes */
+
+/* Cut corners top left and bottom right, square elsewhere; the frame and the cut edges in
+   --look-frame; amber brackets top right and bottom left.
+   Tern draws a pane's glass ground itself, under the page, so a clip-path leaves the ground
+   whole in the corner; a mask cuts it. On a 135deg gradient the 0 % and 100 % points are the two
+   corners, so 9.9 px along it is a 14 px cut on each side, whatever the pane's size. */
+.tn-stage > section.tn-pane {
+  border-radius: 0 !important;
+  -webkit-mask-image: linear-gradient(135deg, transparent 9.9px, black 9.9px,
+    black calc(100% - 9.9px), transparent calc(100% - 9.9px)) !important;
+  mask-image: linear-gradient(135deg, transparent 9.9px, black 9.9px,
+    black calc(100% - 9.9px), transparent calc(100% - 9.9px)) !important;
+  box-shadow: inset 0 0 0 1px var(--look-frame, var(--look-line)) !important;
+  background-image:
+    linear-gradient(135deg, transparent 9.9px, var(--look-frame, var(--look-line2)) 9.9px 11.3px,
+      transparent 11.3px),
+    linear-gradient(135deg, transparent 8.5px, var(--look-frame, var(--look-line2)) 8.5px 9.9px,
+      transparent 9.9px) !important;
+  background-position: top left, bottom right !important;
+  background-size: var(--look-cut) var(--look-cut), var(--look-cut) var(--look-cut) !important;
+  background-repeat: no-repeat !important;
+}
+.tn-stage > section.tn-pane > .tn-body,
+.tn-stage > section.tn-pane .tv {
+  border-radius: 0 !important;
+}
+/* Tern's focus stroke (1 px along the focused pane's top) in the frame line's own neutral; on
+   the lit pane it draws nothing: frame.css sets it transparent there. */
+.tn-stage .tn-pane.multi:is(.on, .was):not(.headed) .tn-body::before,
+.tn-stage .tn-pane.headed.multi:is(.on, .was) .tn-head::before,
+.tn-pane.pip-focus .tn-head::before {
+  background: var(--look-frame, var(--look-line2)) !important;
+}
+/* Both brackets are one ::after drawn by four strokes, so Tern's own ::before is left as it is.
+   frame.css sets --look-frame-corner on the lit pane. Tern's pane ground and its ring sit 3 px
+   inside the section, so the brackets sit 4 px inside that: 7 px from the section's edge. */
+.tn-stage > section.tn-pane::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 7px !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background:
+    linear-gradient(var(--look-frame-corner, var(--look-bracket)),
+      var(--look-frame-corner, var(--look-bracket))) top right / 16px 2px no-repeat,
+    linear-gradient(var(--look-frame-corner, var(--look-bracket)),
+      var(--look-frame-corner, var(--look-bracket))) top right / 2px 16px no-repeat,
+    linear-gradient(var(--look-frame-corner, var(--look-bracket)),
+      var(--look-frame-corner, var(--look-bracket))) bottom left / 16px 2px no-repeat,
+    linear-gradient(var(--look-frame-corner, var(--look-bracket)),
+      var(--look-frame-corner, var(--look-bracket))) bottom left / 2px 16px no-repeat !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+}
+
+/* ---------------------------------------------------------------- the tab bar */
+
+nav#tabbar {
+  background-color: var(--look-chrome) !important;
+  box-shadow: inset 0 -1px 0 var(--look-line) !important;
+}
+nav#tabbar .kit-tab,
+nav#tabbar .tn-session-tab {
+  border-radius: 0 !important;
+  letter-spacing: 0.08em;                    /* the tab names' spacing */
+  box-shadow: inset -1px 0 0 var(--look-line) !important;
+}
+nav#tabbar .kit-tab.on {
+  color: var(--t1) !important;
+  background-color: rgba(255, 255, 255, 0.04) !important; /* the open tab's soft ground */
+  box-shadow: inset 0 -2px 0 var(--look-accent), inset -1px 0 0 var(--look-line) !important;
+}
+nav#tabbar .icon-btn {
+  border-radius: 0 !important;
+}
+
+/* ---------------------------------------------------------------- capitals
+   Tern's tab names and labels show in capitals, by a text transform with its own letter-spacing;
+   the words and their letters stay Tern's own (no `content`, no small caps). */
+nav#tabbar .kit-tab,
+nav#tabbar .tn-session-tab {
+  text-transform: uppercase !important;      /* letter-spacing .08em above */
+}
+footer#widgetbar {
+  text-transform: uppercase !important;      /* letter-spacing .08em below */
+}
+#inbox .tn-ib-t {
+  text-transform: uppercase !important;      /* the inbox's head */
+  letter-spacing: 0.12em !important;
+}
+.tn-cmdk .ck-group {
+  text-transform: uppercase !important;      /* the palette's group head */
+  letter-spacing: 0.12em !important;
+}
+.pf.sheet .pf-name {
+  text-transform: uppercase !important;      /* "SETTINGS" over the nav */
+  letter-spacing: 0.12em !important;
+}
+.pf.sheet .pf-sec-t {
+  text-transform: uppercase !important;      /* a Settings section's head */
+  letter-spacing: 0.12em !important;
+}
+.tn-board .bd-lt {
+  text-transform: uppercase !important;      /* a board lane's name */
+  letter-spacing: 0.1em !important;
+}
+.tn-board .bd-add-lane {
+  text-transform: uppercase !important;      /* "+ Add lane" */
+  letter-spacing: 0.1em !important;
+}
+
+/* ---------------------------------------------------------------- the widget bar */
+
+footer#widgetbar {
+  background-color: var(--look-chrome) !important;
+  box-shadow: inset 0 1px 0 var(--look-line) !important;
+  border-radius: 0 !important;
+  letter-spacing: 0.08em;                    /* the status line's spacing */
+}
+footer#widgetbar .wg {
+  border-radius: 0 !important;
+  color: var(--t3) !important;
+}
+/* A widget's value in --t1: Tern 0.9.26 names it .wg-v; Tern 0.9.32 names it .wg-fig-v inside a
+   .wg-fig, the disk's unit ("GB") one of them, which keeps the labels' --t3 as on 0.9.26. Both
+   names, so an older Tern keeps it too. */
+footer#widgetbar :is(.wg-v, .wg-fig:not(.wg-disk-unit) > .wg-fig-v) {
+  color: var(--t1) !important;
+}
+footer#widgetbar .wg-memory-seg {
+  background-color: var(--look-accent) !important;  /* the lit segment, in the accent */
+}
+
+/* ---------------------------------------------------------------- the floating sheets
+   The palette, the inbox, Settings, Carly's popup and Tern's close question: each in the panes'
+   own frame, a raised pane color, the cut corner and the amber brackets top right and bottom
+   left, 4 px inside the sheet's 1 px line. */
+
+.tn-cmdk,
+#inbox,
+.pf.sheet,
+#carly .cy-pill,
+#carly .cy-card,
+.mdl-alert {
+  /* The floating panel's shadow (0 30px 70px at .72 and 0 2px 6px at .5, cut out under the
+     glass). The sheet itself draws no ground and has no mask (its ::before draws the cut
+     ground), so a box shadow draws here, outside the sheet's box only. A mask on the sheet
+     clears its shadow along the cut's diagonal (Tern carries the mask's gradient past the edge),
+     and a drop-shadow filter shows through the .94 glass and spreads wider. The two cut corners
+     lie inside the box, where a box shadow never draws, so their share of the shadow is laid in
+     as two gradients: about .55 at the cut line falling to .30 at the corner bottom right, and
+     .09 rising to .23 top left. */
+  background-color: transparent !important;
+  background-image:
+    linear-gradient(135deg, rgba(0, 0, 0, 0.09) 0, rgba(0, 0, 0, 0.09) 5px,
+      rgba(0, 0, 0, 0.23) 9.9px, transparent 9.9px),
+    linear-gradient(135deg, transparent 9.9px, rgba(0, 0, 0, 0.55) 9.9px,
+      rgba(0, 0, 0, 0.38) 14.4px, rgba(0, 0, 0, 0.3) 100%) !important;
+  background-position: top left, bottom right !important;
+  background-size: var(--look-cut) var(--look-cut), var(--look-cut) var(--look-cut) !important;
+  background-repeat: no-repeat !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.72), 0 2px 6px rgba(0, 0, 0, 0.5) !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  filter: none !important;
+  color: var(--t1);
+}
+/* The sheet's ground: a 14 px cut top left and bottom right, its 1 px line, and two --line2
+   edges on the cut. Tern parses a var() clip-path but draws nothing with it, so the panes'
+   135deg mask cuts it. */
+.tn-cmdk::before,
+#inbox::before,
+.pf.sheet::before,
+#carly .cy-pill::before,
+#carly .cy-card::before,
+.mdl-alert::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  -webkit-mask-image: linear-gradient(135deg, transparent 9.9px, black 9.9px,
+    black calc(100% - 9.9px), transparent calc(100% - 9.9px)) !important;
+  mask-image: linear-gradient(135deg, transparent 9.9px, black 9.9px,
+    black calc(100% - 9.9px), transparent calc(100% - 9.9px)) !important;
+  background:
+    linear-gradient(135deg, transparent 9.9px, var(--look-line2) 9.9px 11.3px,
+      transparent 11.3px) top left / var(--look-cut) var(--look-cut) no-repeat,
+    linear-gradient(135deg, transparent 8.5px, var(--look-line2) 8.5px 9.9px,
+      transparent 9.9px) bottom right / var(--look-cut) var(--look-cut) no-repeat,
+    var(--look-sheet) !important;
+  background-origin: border-box !important;
+  box-shadow: inset 0 0 0 1px var(--look-line2) !important;
+}
+/* Carly's popup casts one shadow, from its wrapper, as one sheet: the wrapper's box shadow and
+   its two cut corners' gradients, the wrapper's top left being the pill's and its bottom right
+   the card's. The pill keeps the cut mask on itself as well: Tern's moving glow (.cy-glow) runs
+   under the whole pill and would fill its cut corners.
+   Inside the wrapper a box shadow never draws, so the 10 px gap between the pill and the card
+   and the two inner cut corners (the pill's bottom right, the card's top left) take the
+   shadow's value as layers the boxes' grounds never cover: the card's own background its top
+   left corner, and the wrapper's third and fourth backgrounds the pill's bottom right and the
+   gap (the pill is 48 px tall, so its corner sits 34 px down and the gap 48 px down). The gap
+   meets the wrapper's shadow at each end at its edge value (.41 left, .43 right, where the
+   close 0 2px 6px shadow is darkest) and eases to .30 within 6 px, the wrapper's shadow 2 to 6
+   px outside. Each opacity is measured on a spare Tern against the wrapper's shadow on the same
+   row. */
+#carly .cy-pill {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+#carly .cy-card {
+  background-image:
+    linear-gradient(135deg, rgba(0, 0, 0, 0.3) 9.9px, transparent 9.9px) !important;
+  background-position: top left !important;
+  background-size: var(--look-cut) var(--look-cut) !important;
+  background-repeat: no-repeat !important;
+  box-shadow: none !important;
+}
+#carly .cy-pill {
+  -webkit-mask-image: linear-gradient(135deg, transparent 9.9px, black 9.9px,
+    black calc(100% - 9.9px), transparent calc(100% - 9.9px)) !important;
+  mask-image: linear-gradient(135deg, transparent 9.9px, black 9.9px,
+    black calc(100% - 9.9px), transparent calc(100% - 9.9px)) !important;
+}
+#carly.tn-carly {
+  background-image:
+    linear-gradient(135deg, rgba(0, 0, 0, 0.09) 0, rgba(0, 0, 0, 0.09) 5px,
+      rgba(0, 0, 0, 0.23) 9.9px, transparent 9.9px),
+    linear-gradient(135deg, transparent 9.9px, rgba(0, 0, 0, 0.55) 9.9px,
+      rgba(0, 0, 0, 0.38) 14.4px, rgba(0, 0, 0, 0.3) 100%),
+    linear-gradient(135deg, transparent 9.9px, rgba(0, 0, 0, 0.28) 9.9px),
+    linear-gradient(to right, rgba(0, 0, 0, 0.41) 0, rgba(0, 0, 0, 0.3) 6px,
+      rgba(0, 0, 0, 0.3) calc(100% - 6px), rgba(0, 0, 0, 0.43) 100%) !important;
+  background-position: top left, bottom right, 100% 34px, 0 48px !important;
+  background-size: var(--look-cut) var(--look-cut), var(--look-cut) var(--look-cut),
+    var(--look-cut) var(--look-cut), 100% 10px !important;
+  background-repeat: no-repeat !important;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.72), 0 2px 6px rgba(0, 0, 0, 0.5) !important;
+  filter: none !important;
+}
+.tn-cmdk::after,
+#inbox::after,
+.pf.sheet::after,
+#carly .cy-pill::after,
+.mdl-alert::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 5px !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background:
+    linear-gradient(var(--look-bracket), var(--look-bracket)) top right / 16px 2px no-repeat,
+    linear-gradient(var(--look-bracket), var(--look-bracket)) top right / 2px 16px no-repeat,
+    linear-gradient(var(--look-bracket), var(--look-bracket)) bottom left / 16px 2px no-repeat,
+    linear-gradient(var(--look-bracket), var(--look-bracket)) bottom left / 2px 16px no-repeat
+    !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+}
+
+/* The palette's picked row and scope, and the inbox's picked entry, in the accent. */
+.tn-cmdk .ck-item.sel,
+#inbox .sel,
+#inbox [aria-selected="true"] {
+  background-color: var(--look-sel) !important;
+  color: var(--look-accent) !important;
+  box-shadow: inset 2px 0 0 var(--look-accent) !important;
+  border-radius: 0 !important;
+}
+.tn-cmdk .ck-item.sel::before {
+  background: var(--look-accent) !important;       /* Tern's picked-row stroke, one solid accent */
+  border-radius: 0 !important;
+}
+.tn-cmdk .ck-item.sel .ck-label {
+  color: var(--look-accent) !important;
+}
+.tn-cmdk .tn-pl-scope.on {
+  color: var(--t1) !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 -2px 0 var(--look-accent) !important;
+}
+.tn-cmdk .kbd {
+  border-radius: 0 !important;
+}
+
+/* Settings laid out over a 1920 by 1080 window as 330, 207 and 1260 px: so 17.1875 %,
+   19.1667 % and 65.625 % of the window; its height by its content, never past the window's
+   foot; the nav column 230 px; the nav rows 38 px at 13.5 px; the open row in a warm ground with
+   a 3 px accent edge. Tern's own sections, order and words stay. */
+:root:has(.pf.sheet.on) nav#tabbar .tb-prefs {
+  color: var(--look-accent) !important;
+}
+.pf.sheet {
+  position: fixed !important;
+  inset: 19.1667vh auto auto 17.1875vw !important;   /* top 207, left 330 of 1920 by 1080 */
+  width: 65.625vw !important;                        /* width 1260 of 1920 */
+  height: auto !important;
+  /* its foot at least 24 px above the widget bar (Tern's bar: 26 px plus its lift and gutter),
+     its content scrolling inside as Tern scrolls it */
+  max-height: calc(80.8333vh - 26px - var(--tn-wg-lift, 0px) - var(--tn-wg-gutter, 0px)
+    - 24px) !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+.pf.sheet > nav.pf-nav {
+  flex: 0 0 230px !important;                        /* the nav column */
+  width: 230px !important;
+  min-width: 230px !important;
+  max-width: 230px !important;
+}
+.pf.sheet .pf-sec,
+.pf.sheet .nav-row {
+  border-radius: 0 !important;
+}
+.pf.sheet .nav-row {
+  height: 38px !important;                           /* a nav row */
+  font-size: 13.5px !important;
+}
+.pf.sheet .nav-row.on {
+  color: #fff !important;                                       /* the open row */
+  background-color: rgba(255, 106, 61, 0.13) !important;
+  box-shadow: inset 3px 0 0 #ff6a3d !important;
+}
+/* The content column fills the sheet past the nav: 40 px from the nav, 44 px from the sheet's
+   right edge; Tern's own top and foot spacing stay. */
+.pf.sheet .pf-doc {
+  max-width: none !important;
+  margin: 0 !important;
+  padding-left: 40px !important;
+  padding-right: 44px !important;
+}
+.pf.sheet .pf-head {
+  margin-left: -40px !important;
+  margin-right: -44px !important;
+  padding-left: 40px !important;
+  padding-right: 44px !important;
+}
+/* Tern's switches, square: 38 by 20, a 12 px knob 3 px in. */
+.pf.sheet .pf-sw {
+  width: 38px !important;
+  height: 20px !important;
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;       /* the --line2 edge */
+  background: rgba(255, 255, 255, 0.06) !important;
+  box-shadow: none !important;
+}
+.pf.sheet .pf-sw .knob {
+  top: 3px !important;
+  left: 3px !important;
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 0 !important;
+  background: #8f8a87 !important;
+  box-shadow: none !important;
+  /* the knob's place is `left` alone: Tern 0.9.40 slides its knob by a transform when on, which
+     added to the 21 px and drew it outside the box */
+  transform: none !important;
+  translate: none !important;
+}
+.pf.sheet .pf-sw.on {
+  background: rgba(255, 106, 61, 0.3) !important;
+  border-color: rgba(255, 138, 76, 0.75) !important;
+}
+.pf.sheet .pf-sw.on .knob {
+  left: 21px !important;
+  background: #ff8a5c !important;
+}
+/* Tern's pickers (the agent select), square with a warm chevron. */
+.pf.sheet .pf-pick {
+  height: 34px !important;
+  padding: 0 14px !important;
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;       /* the --line2 edge */
+  background: rgba(0, 0, 0, 0.22) !important;
+  box-shadow: none !important;
+  color: #f3efec !important;
+  font-size: 13px !important;
+}
+.pf.sheet .pf-pick .ico {
+  color: #ff8a5c !important;
+}
+/* Tern's text fields in Settings, the nav's "Search settings" field too (Tern's .pf-search, a
+   rounded 8 px box: square as the other fields are). */
+.pf.sheet .pf-in,
+.pf.sheet .pf-doc .fld,
+.pf.sheet .pf-search {
+  border-radius: 0 !important;
+  border: 1px solid rgba(255, 138, 76, 0.55) !important;
+  background: rgba(0, 0, 0, 0.22) !important;
+  color: #f3efec !important;
+}
+/* The search field's own line is Tern's inset ring (its focus ring in the accent); the border
+   above is its one line, as on the other fields. */
+.pf.sheet .pf-search {
+  box-shadow: none !important;
+}
+/* The segmented control (Split, Replace, New tab) and the buttons: square, the chosen part in
+   the open row's ground and the field's warm line. The Start folder row's gray group (Tern's
+   .pp-field around the folder mark and the field) is square too. */
+.pf.sheet .pf-seg,
+.pf.sheet .pf-seg button,
+.pf.sheet .pf-rows,
+.pf.sheet .btn,
+.pf.sheet .pp-field {
+  border-radius: 0 !important;
+}
+/* Tern 0.9.40's sliding thumb (`i.mthumb`, a round fill under the chosen part) showed as a pill
+   inside the square line below: it draws nothing. */
+.pf.sheet .pf-seg .mthumb {
+  background: transparent !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.pf.sheet .pf-seg button.on {
+  background: rgba(255, 106, 61, 0.13) !important;              /* the open row's ground */
+  box-shadow: inset 0 0 0 1px rgba(255, 138, 76, 0.55) !important; /* the field's warm line */
+  color: #fff !important;
+}
+
+/* Carly's popup: centered over the desk, under the tab bar, wider than Tern's pill. */
+#carly.tn-carly {
+  left: 50% !important;
+  right: auto !important;
+  top: 22% !important;
+  transform: translateX(-50%) !important;
+  width: 36vw !important;
+}
+#carly .cy-pill,
+#carly .cy-card {
+  width: 100% !important;
+}
+
+/* Tern's close question in the look's colors: Cancel lit, Close quiet, each with the 8 px cut
+   corner and its hairline on the diagonal in its own border color. The buttons' order and
+   layout stay Tern's. */
+.mdl-alert .mdl-t {
+  color: var(--t1) !important;
+}
+.mdl-alert .fm-help,
+.mdl-alert .tn-ask-msg {
+  color: var(--t2) !important;
+}
+.mdl-alert .btn {
+  border-radius: 0 !important;
+}
+.mdl-alert .mdl-cancel {
+  --look-bd: rgba(255, 138, 76, 0.7);         /* Cancel, lit */
+  --look-fill: rgba(255, 106, 61, 0.2);
+  color: #fff !important;
+}
+.mdl-alert .mdl-go {
+  --look-bd: var(--look-line2);               /* Close, quiet */
+  --look-fill: rgba(255, 255, 255, 0.04);
+  color: #e4e0dd !important;
+}
+.mdl-alert .mdl-cancel,
+.mdl-alert .mdl-go {
+  border: 1px solid var(--look-bd) !important;
+  box-shadow: none !important;
+  /* an 8 px cut corner; Tern's buttons ignore a clip-path, so a mask cuts it: 8 px on each side
+     is 5.66 px along the 135deg gradient. */
+  -webkit-mask-image: linear-gradient(135deg, transparent 5.66px, black 5.66px) !important;
+  mask-image: linear-gradient(135deg, transparent 5.66px, black 5.66px) !important;
+  background:
+    linear-gradient(135deg, transparent 5.66px, var(--look-bd) 5.66px 7.06px,
+      transparent 7.06px) top left / 8px 8px no-repeat,
+    var(--look-fill) !important;
+  background-origin: border-box !important;
+}
+
+/* ---------------------------------------------------------------- the desk under a sheet
+   Under a sheet the desk stays glass: every pane in the glass, no veil (Tern veils every pane
+   when a sheet takes the focus), and the scrim (--modal-dim above) only under the palette, the
+   close question and Settings; the inbox and Carly draw none. */
+:root:is(:has(.pf.sheet.on), :has(#pal:not([hidden])), :has(#pick:not([hidden])),
+  :has(#inbox), :has(#carly:not([hidden])), :has(.mdl-alert)) .tn-stage > section.tn-pane .tn-veil,
+:root:is(:has(.pf.sheet.on), :has(#pal:not([hidden])), :has(#pick:not([hidden])),
+  :has(#inbox), :has(#carly:not([hidden])), :has(.mdl-alert)) .tn-stage > section.tn-pane .tn-head::after {
+  opacity: 0 !important;
+}
+:root:has(#inbox),
+:root:has(#inbox) body,
+:root:has(#carly:not([hidden])),
+:root:has(#carly:not([hidden])) body {
+  --modal-dim: transparent !important;
+}
+
+/* ---------------------------------------------------------------- solid dark
+   Solid while Tern is in front, the frost only behind another app. The sheet keys on Tern's own
+   document, so it switches with no code running: the focused pane's cursor goes hollow when
+   another app is in front, and a focused board, browser or Files pane has no terminal cursor at
+   all, so it stays solid in front and behind.
+   Tern's own sheets and popups (Settings, the palette, the inbox, Carly, the close question)
+   take the focus, so the cursor goes hollow under them too (the palette, the picker and Carly
+   stay in the page while closed, marked [hidden], so the keys read their open state); the desk
+   stays glass under them. Tern puts no mark in the page for a window that is not the active one,
+   so with a sheet open and another app in front the panes keep the glass too. */
+
+:root:has(.tn-pane.on .tv-cursor:not(.hollow)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert)),
+:root:has(.tn-pane.on):not(:has(.tn-pane.on .tv-cursor)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert)) {
+  background-color: #0c0c0e !important;      /* the ground, solid */
+}
+:root:has(.tn-pane.on .tv-cursor:not(.hollow)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert)) .tn-stage > section.tn-pane,
+:root:has(.tn-pane.on):not(:has(.tn-pane.on .tv-cursor)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert)) .tn-stage > section.tn-pane {
+  background-color: rgb(22, 22, 28) !important; /* the pane's hue, solid */
+}
+/* Tern's Files drawer, while open, solid in the panes' hue so its words read over the panes
+   (on the phone the panes' text showed through it). `ctl files show` opens
+   main#panel > div.tn-stage > nav.ft.on, see-through by Tern's own ground. */
+.tn-stage > nav.ft.on {
+  background-color: rgb(22, 22, 28) !important; /* the pane's hue, solid */
+}
+:root:has(.tn-pane.on .tv-cursor:not(.hollow)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert)) nav#tabbar,
+:root:has(.tn-pane.on):not(:has(.tn-pane.on .tv-cursor)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert)) nav#tabbar {
+  background-color: rgb(16, 16, 19) !important; /* the tab bar's hue, solid */
+}
+
+/* ---------------------------------------------------------------- the phone shell
+
+   Tern takes its phone shell at 600 CSS px or narrower: the phone app folded. Read in a headless
+   Tern 0.9.26 at 420 x 900 with `phone on`: the session list is aside#tn-drawer, its selected
+   row .dw-tab.on, the folded pane's container #tn-ph-win main#panel > div.tn-stage; the desk
+   takes its own shell, where none of them draws.
+   The selected row's bar and warm ground and the top bar's pane count chip are Tern's own
+   accent uses, so the :root block's --accent already draws them in the look's.
+   Tern's words and font stay. */
+/* A warm ground behind the session list's header. Tern paints each session row opaque in the
+   list's own ground (a row slides over its Park and Close buttons), so a background on the list
+   stops in a hard line at the first row; the ellipse is laid over the list instead, blended
+   `lighten`, so Tern's words and marks keep their own light colors and only the dark ground
+   warms. */
+aside#tn-drawer::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 50 !important;
+  pointer-events: none !important;
+  background: radial-gradient(ellipse 420px 380px at 78% 18%, rgba(255, 90, 40, 0.24), transparent 70%) !important;
+  mix-blend-mode: lighten !important;
+}
+/* A corner bracket on the selected row: top right, 4 px in, 12 px arms of 2 px; Tern positions
+   the row itself (it slides over its swipe actions) */
+aside#tn-drawer .dw-tab.on::after {
+  content: "" !important;
+  position: absolute !important;
+  top: 4px !important;
+  right: 4px !important;
+  width: 12px !important;
+  height: 12px !important;
+  box-sizing: border-box !important;
+  border: 2px solid var(--look-bracket) !important;
+  border-left: none !important;
+  border-bottom: none !important;
+  background: none !important;
+  pointer-events: none !important;
+}
+/* The folded pane, inset 8 px from the screen's edge */
+#tn-ph-win .tn-stage {
+  margin: 8px !important;
+}

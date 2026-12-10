@@ -1,0 +1,17 @@
+schema = 1
+id = "ai-event-rings"
+name = "AI Event Rings"
+version = "1.0.0"
+description = "Live rings for your AI agents in Tern, with a look to match: glass panes and cut-corner frames."
+icon = "sparkle"
+host = "host.luau"
+window = "window.luau"
+styles = ["frames.css", "frame.css", "rings.css", "traces.css"]
+
+[[blocks]]
+id = "rings"
+title = "Rings"
+
+[[blocks]]
+id = "setup"
+title = "Setup"

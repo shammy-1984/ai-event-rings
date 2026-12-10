@@ -1,0 +1,515 @@
+/* AI Event Rings: the rings tab. A manifest sheet, so it travels to the phone with the host's
+   block. Colors are the theme file's custom properties, with a fixed value as the fallback where
+   the theme has no token.
+   Rules for the pane's ground go on .sf-main only: .sf-layer carries the same data-surface and lies
+   over the main area, so a ground there hides the whole block.
+   Tern sizes a mounted SVG from its viewBox; CSS width and height on .sf-img-svg size it.
+   This sheet moves nothing: motion lives in traces.css alone, the traces' keyframes on the fly
+   layer's drawing and the pulse of a tick that runs. With no call running and no trace in flight
+   nothing moves.
+   Three widths: the desk, the open phone and the folded phone (one column). */
+
+.sf-main[data-surface="plugin.ai-event-rings.rings"] {
+  position: relative;
+  overflow: hidden;
+  background: #0c0c0e;
+}
+
+[data-surface="plugin.ai-event-rings.rings"] .rk-root {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 0 10px 10px;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--t1, #eeeceb);
+  overflow: hidden;
+}
+
+/* the header strip */
+[data-surface="plugin.ai-event-rings.rings"] .rk-stats {
+  flex: none;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, .075);
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-stats .title {
+  width: 380px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--ink, #ffffff);
+}
+/* the header's two lines: a long one ends in an ellipsis inside the title's width */
+[data-surface="plugin.ai-event-rings.rings"] .rk-stats .title .rk-head,
+[data-surface="plugin.ai-event-rings.rings"] .rk-stats .title .rk-head-line {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* each line's box as tall as its own type, so the gap between the two lines' ink is set by
+     the line's margin alone, whatever the font's own line height */
+  line-height: 1;
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-stats .title .rk-head-line {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: .1em;
+  color: var(--t4, #aaa49f);
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-stats .s { flex: 1; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-stats .s .k {
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: var(--t4, #aaa49f);
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-stats .s .v {
+  margin-top: 2px;
+  font-size: 22px;
+  color: var(--ink, #ffffff);
+}
+
+/* the grid: the rings on the left over both rows, the vitals and the small boxes right */
+[data-surface="plugin.ai-event-rings.rings"] .rk-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) clamp(360px, 34.4%, 660px);
+  grid-template-rows: 318px minmax(0, 1fr);
+}
+/* placed by line numbers: Tern's sheets do not take grid-template-areas */
+[data-surface="plugin.ai-event-rings.rings"] .rk-ring { grid-column: 1; grid-row: 1 / 3; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-vit { grid-column: 2; grid-row: 1; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-mini { grid-column: 2; grid-row: 2; }
+
+/* a pane inside the tab, with cut corners */
+[data-surface="plugin.ai-event-rings.rings"] .rk-pane {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .075);
+  /* Cut corners, top left and bottom right, by a mask as frames.css cuts them, not clip-path:
+     Tern's parser refuses a bare polygon there, and the var() form it takes draws nothing.
+     On a 135deg gradient 9.9 px is a 14 px cut on each side, whatever the pane's size. The two
+     cut edges in --look-line2, then the pane color. */
+  -webkit-mask-image: linear-gradient(135deg, transparent 9.9px, black 9.9px,
+    black calc(100% - 9.9px), transparent calc(100% - 9.9px));
+  mask-image: linear-gradient(135deg, transparent 9.9px, black 9.9px,
+    black calc(100% - 9.9px), transparent calc(100% - 9.9px));
+  background:
+    linear-gradient(135deg, transparent 9.9px, var(--look-line2) 9.9px 11.3px,
+      transparent 11.3px) top left / var(--look-cut) var(--look-cut) no-repeat,
+    linear-gradient(135deg, transparent 8.5px, var(--look-line2) 8.5px 9.9px,
+      transparent 9.9px) bottom right / var(--look-cut) var(--look-cut) no-repeat,
+    rgba(33, 32, 37, .80);
+  background-origin: border-box;
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-ph {
+  flex: none;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 32px 0 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, .075);
+  /* the heads in capitals */
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  /* a head too long for its pane ends in an ellipsis */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--t4, #aaa49f);
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-ph b { flex: none; color: var(--ansi15, #f3efec); font-weight: 700; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-ph .rk-sub {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* the phone's words ("<N> panes · live") show only under rk-narrow, below */
+[data-surface="plugin.ai-event-rings.rings"] .rk-ph .rk-sub-phone { display: none; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-ph .rk-r,
+[data-surface="plugin.ai-event-rings.rings"] .k .rk-r { margin-left: auto; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-pb { flex: 1; min-height: 0; position: relative; }
+
+/* the rings art: desk and phone are two drawings; one shows */
+[data-surface="plugin.ai-event-rings.rings"] .rk-art { display: flex; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-desk-art,
+[data-surface="plugin.ai-event-rings.rings"] .rk-phone-art {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-phone-art { display: none; }
+/* the line that names the setup page until the live parts are set up: over the top of the
+   rings, out of the flow, so the drawing keeps its size; it wraps rather than being cut */
+[data-surface="plugin.ai-event-rings.rings"] .rk-setup {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 10px;
+  padding: 6px 10px;
+  font-size: 11px;
+  line-height: 1.5;
+  white-space: normal;
+  color: var(--t2, #cfc9c4);
+  background: rgba(20, 20, 22, .86);
+  border: 1px solid rgba(255, 255, 255, .12);
+  pointer-events: none;
+}
+/* Tern wraps each mounted picture in div.sf-image; it takes the box's whole size */
+[data-surface="plugin.ai-event-rings.rings"] .rk-desk-art > .sf-image,
+[data-surface="plugin.ai-event-rings.rings"] .rk-phone-art > .sf-image,
+[data-surface="plugin.ai-event-rings.rings"] .rk-small > .sf-image,
+[data-surface="plugin.ai-event-rings.rings"] .rk-vit-body > .sf-image {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+}
+[data-surface="plugin.ai-event-rings.rings"] .sf-img-svg.rk-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* the small boxes: the stream over both columns, the bars and tools side by side, then the grid */
+[data-surface="plugin.ai-event-rings.rings"] .rk-mini {
+  display: grid;
+  gap: 1px;
+  background: rgba(255, 255, 255, .075);
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1.35fr 1fr .95fr;
+}
+/* The small boxes' two cut edges. Their own background (the grid's 1 px gaps) replaces
+   .rk-pane's list, and their boxes' grounds (.rk-mg) cover the pane's corners, so the edges ride
+   a layer over the boxes, in every layout. */
+[data-surface="plugin.ai-event-rings.rings"] .rk-mini::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, transparent 9.9px, var(--look-line2) 9.9px 11.3px,
+      transparent 11.3px) top left / var(--look-cut) var(--look-cut) no-repeat,
+    linear-gradient(135deg, transparent 8.5px, var(--look-line2) 8.5px 9.9px,
+      transparent 9.9px) bottom right / var(--look-cut) var(--look-cut) no-repeat;
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-mg {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px 8px 18px;
+  background: #151517;
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-stream,
+[data-surface="plugin.ai-event-rings.rings"] .rk-heat-box { grid-column: 1 / 3; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-mg .k {
+  display: flex;
+  font-size: 9.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--t4, #aaa49f);
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-tail {
+  margin-top: 6px;
+  font-size: 10.5px;
+  line-height: 1.66;
+  white-space: nowrap;
+  overflow: hidden;
+  color: var(--t2, #cfc9c4);
+}
+/* The desk's list scrolls: up to 200 rows (rings.luau STREAM_KEEP). */
+[data-surface="plugin.ai-event-rings.rings"] .rk-tail-desk {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .22) transparent;
+  overscroll-behavior-y: contain;
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-tail-phone { display: none; }
+/* A row is a grid: the time, the number, the tool, the call's words cut with an ellipsis, and
+   the result in its own right column, so `failed 0.8 s` always shows however long the words are.
+   The result's column holds "failed 99.9 s". */
+[data-surface="plugin.ai-event-rings.rings"] .rk-row {
+  display: grid;
+  grid-template-columns: 54px 20px 56px minmax(0, 1fr) 84px;
+  gap: 0 7px;
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-row.rk-quiet { display: block; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-row > * {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-row .tm {
+  font-variant-numeric: tabular-nums;
+  color: var(--t4, #aaa49f);
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-row .rn { color: var(--t4, #aaa49f); }
+[data-surface="plugin.ai-event-rings.rings"] .rk-row b {
+  font-weight: 700;
+  /* a fixed light color: Tern's own --ink is dark, which would draw the tool darker than its
+     words */
+  color: #ebe5df;
+}
+/* the row's result, `ok 1.2 s` or `failed 0.8 s` */
+[data-surface="plugin.ai-event-rings.rings"] .rk-row .rs {
+  text-align: right;
+  color: var(--t4, #aaa49f);
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-row.new { color: #ebe5df; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-row.new .tm { color: var(--look-accent, #ff6a3d); }
+/* a failed row's tool and result red: red is a failed call and nothing else */
+[data-surface="plugin.ai-event-rings.rings"] .rk-row.bad b,
+[data-surface="plugin.ai-event-rings.rings"] .rk-row.bad .rs { color: #ff485c; }
+/* the ring's number in its ring's color */
+[data-surface="plugin.ai-event-rings.rings"] .rk-row .rn.lg1 { color: #ff6a3d; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-row .rn.lg2 { color: #ffb25c; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-row .rn.lg3 { color: #e6d2b8; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-quiet { color: var(--t3, #9d9893); }
+
+[data-surface="plugin.ai-event-rings.rings"] .rk-small {
+  flex: 1;
+  min-height: 0;
+  margin-top: 6px;
+  display: flex;
+}
+[data-surface="plugin.ai-event-rings.rings"] .sf-img-svg.rk-hist,
+[data-surface="plugin.ai-event-rings.rings"] .sf-img-svg.rk-heat {
+  width: 100%;
+  height: 100%;
+}
+
+/* tools / active: the bars in an orange to amber gradient */
+[data-surface="plugin.ai-event-rings.rings"] .rk-hbars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 6px;
+  font-size: 10px;
+  color: #9a948f;
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb {
+  display: grid;
+  grid-template-columns: 92px 1fr 30px;
+  align-items: center;
+  gap: 6px;
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .bar { display: block; height: 5px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .bar i {
+  display: block;
+  height: 5px;
+  background: linear-gradient(90deg, #ff6a3d, #ffb25c);
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w0 { width: 0; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w5 { width: 5%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w10 { width: 10%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w15 { width: 15%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w20 { width: 20%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w25 { width: 25%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w30 { width: 30%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w35 { width: 35%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w40 { width: 40%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w45 { width: 45%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w50 { width: 50%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w55 { width: 55%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w60 { width: 60%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w65 { width: 65%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w70 { width: 70%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w75 { width: 75%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w80 { width: 80%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w85 { width: 85%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w90 { width: 90%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w95 { width: 95%; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-hb .w100 { width: 100%; }
+
+/* The key under the rings, its own drawing at its own size: as wide as the pane, its height
+   from its viewBox. The desk's or the phone's shows. */
+[data-surface="plugin.ai-event-rings.rings"] .rk-keybox { flex: none; display: flex; overflow: hidden; }
+/* Each key box held at least at its drawing's height: rings.luau's key_pin puts rk-kh-<h> on the
+   box, h the key's height as key_rows reckons it, so a moment where Tern shows no key image (its
+   alt and placeholder, at a close) keeps the box's height and the rings art over it where
+   art_boxes puts it. The heights: the desk's 64 + 17 x rows and the phone's 45 + 15 x (legend
+   lines + rows), up to 30 rows; one rule per height, the two lists merged. A least height, not a
+   fixed one: a key drawn taller than reckoned (a larger cell) grows its box and the art gives up
+   the room, so no key row is cut. */
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-60 { min-height:60px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-64 { min-height:64px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-75 { min-height:75px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-81 { min-height:81px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-90 { min-height:90px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-98 { min-height:98px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-105 { min-height:105px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-115 { min-height:115px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-120 { min-height:120px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-132 { min-height:132px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-135 { min-height:135px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-149 { min-height:149px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-150 { min-height:150px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-165 { min-height:165px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-166 { min-height:166px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-180 { min-height:180px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-183 { min-height:183px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-195 { min-height:195px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-200 { min-height:200px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-210 { min-height:210px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-217 { min-height:217px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-225 { min-height:225px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-234 { min-height:234px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-240 { min-height:240px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-251 { min-height:251px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-255 { min-height:255px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-268 { min-height:268px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-270 { min-height:270px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-285 { min-height:285px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-300 { min-height:300px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-302 { min-height:302px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-315 { min-height:315px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-319 { min-height:319px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-330 { min-height:330px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-336 { min-height:336px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-345 { min-height:345px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-353 { min-height:353px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-360 { min-height:360px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-370 { min-height:370px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-375 { min-height:375px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-387 { min-height:387px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-390 { min-height:390px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-404 { min-height:404px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-405 { min-height:405px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-420 { min-height:420px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-421 { min-height:421px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-435 { min-height:435px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-438 { min-height:438px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-450 { min-height:450px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-455 { min-height:455px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-465 { min-height:465px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-472 { min-height:472px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-480 { min-height:480px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-489 { min-height:489px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-495 { min-height:495px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-506 { min-height:506px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-510 { min-height:510px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-523 { min-height:523px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-525 { min-height:525px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-540 { min-height:540px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-557 { min-height:557px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-kh-574 { min-height:574px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-keybox > .sf-image { flex: 1; min-width: 0; width: 100%; height: auto; }
+[data-surface="plugin.ai-event-rings.rings"] .sf-img-svg.rk-keysvg { display: block; width: 100%; height: auto; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-key-phone-box { display: none; }
+/* the rings' three colors by number: orange, amber, sand (red is a failed call alone) */
+[data-surface="plugin.ai-event-rings.rings"] .lg1 { color: #ff6a3d; }
+[data-surface="plugin.ai-event-rings.rings"] .lg2 { color: #ffb25c; }
+[data-surface="plugin.ai-event-rings.rings"] .lg3 { color: #e6d2b8; }
+
+/* The traces' layer: one drawing over the whole tab, the root's last child, out of the flow,
+   taking no pointer; its viewBox is the tab in CSS px, so rings.luau lays each trace in the tab's
+   own px. */
+[data-surface="plugin.ai-event-rings.rings"] .rk-fly {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: flex;
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-fly > .sf-image { flex: 1; width: 100%; height: 100%; }
+[data-surface="plugin.ai-event-rings.rings"] .sf-img-svg.rk-flysvg { width: 100%; height: 100%; }
+
+[data-surface="plugin.ai-event-rings.rings"] .rk-vit-body { overflow: hidden; display: flex; }
+[data-surface="plugin.ai-event-rings.rings"] .sf-img-svg.rk-vitals { width: 100%; height: 100%; }
+/* a column taller than its box (rings.luau: the phone with many rows) keeps its own height and
+   the box scrolls, so no row is cut */
+[data-surface="plugin.ai-event-rings.rings"] .rk-vit-body.rk-vit-tall { overflow-y: auto; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-vit-tall > .sf-image { flex: none; height: auto; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-vit-tall .sf-img-svg.rk-vitals { height: auto; }
+/* the desk's vitals pane has no head line; the phone's has "Vitals" */
+[data-surface="plugin.ai-event-rings.rings"] .rk-ph-phone { display: none; }
+
+/* The widths: rings.luau puts rk-narrow on the root below about 1000 CSS px (the open phone) and
+   rk-fold too below about 560 (the folded phone), from the block's own width in cells; Tern's
+   sheets take no container query. */
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-stats { display: none; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-grid {
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr) 214px;
+  grid-template-rows: minmax(0, 1fr) 262px;
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-ring { grid-column: 1; grid-row: 1; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-mini { grid-column: 1; grid-row: 2; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-vit { grid-column: 2; grid-row: 1 / 3; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-ph-phone { display: flex; }
+/* the phone's rings head: "Events / Rings · <N> panes · live", folded and open; the desk's words
+   and "all tabs" step aside */
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-ring .rk-ph .rk-sub,
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-ring .rk-ph .rk-r { display: none; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-ring .rk-ph .rk-sub.rk-sub-phone { display: block; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-desk-art { display: none; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-phone-art { display: flex; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-mini {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-hist-box,
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-tools,
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-heat-box { display: none; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-stream { flex: 1; padding-top: 6px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-tail-desk { display: none; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-tail-phone {
+  display: block;
+  margin-top: 0;
+  font-size: 9.5px;
+  line-height: 1.58;
+}
+/* the phone's row at 9.5 px; the result's column holds "failed 99.9 s" */
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-tail-phone .rk-row {
+  grid-template-columns: 48px 16px 46px minmax(0, 1fr) 76px;
+  gap: 0 6px;
+}
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-key-desk-box { display: none; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-narrow .rk-key-phone-box { display: flex; }
+
+/* the folded phone: one column, the rings first */
+[data-surface="plugin.ai-event-rings.rings"] .rk-root.rk-fold { overflow-y: auto; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-fold .rk-grid {
+  grid-template-columns: minmax(0, 1fr);
+  /* the grid as tall as its three rows, so the root scrolls down to the vitals: with the desk's
+     flex: 1 the grid would keep the block's height and the vitals would hang past it */
+  flex: none;
+  /* the vitals row its own height: the column at the folded width, sized by that width with its
+     height from the viewBox, so no empty band sits above or below it */
+  grid-template-rows: auto auto auto;
+}
+/* the rings' pane its drawing's 300 px plus the key under it (the key's rows add to the scroll);
+   300 keeps the "Vitals" head inside a folded phone's window with five rings */
+[data-surface="plugin.ai-event-rings.rings"] .rk-fold .rk-art { flex: none; height: 300px; }
+/* the body takes its drawing's height (a flex: 1 body in an auto row would keep a small height
+   and cut the drawing below it) */
+[data-surface="plugin.ai-event-rings.rings"] .rk-fold .rk-vit-body { flex: none; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-fold .rk-vit-body > .sf-image { min-height:auto; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-fold .sf-img-svg.rk-vitals { width: 100%; height: auto; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-fold .rk-ring { grid-column: 1; grid-row: 1; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-fold .rk-mini { grid-column: 1; grid-row: 2; min-height: 262px; }
+[data-surface="plugin.ai-event-rings.rings"] .rk-fold .rk-vit { grid-column: 1; grid-row: 3; }

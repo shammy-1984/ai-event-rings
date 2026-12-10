@@ -1,0 +1,51 @@
+/* ai-event-rings: the look's Tern theme, a dark theme with see-through glass.
+   One file, read by Tern from <config>/themes/; its name without ".css" is the theme's name in
+   Tern's picker. The setup page copies it there and picks it as the dark theme.
+
+   Five ANSI slots (--ansi6, --ansi10, --ansi12, --ansi13, --ansi14) are not part of the look's
+   own design: they take the values of Tern's own dark theme, dark-celestial, measured on a spare
+   Tern 0.9.26 with nothing else set. They stay as measured.
+
+   The glass: a theme that sets a solid pane color (--tv-bg) or a solid page (--page) turns the
+   glass off (measured on a spare Tern: a solid --page drew the window at alpha 255, against 51
+   at glass 20). So both carry see-through alpha: --tv-bg is the see-through pane, and --page
+   keeps the ground's hue at alpha 0, as Tern's own dark-celestial page reads in a glass window
+   (rgba(14, 15, 19, 0)). Tern then draws both through its glass settings. */
+
+:root {
+  /* ---- the terminal ---- */
+  --tv-bg: rgba(22, 22, 28, 0.58); /* the see-through pane */
+  --tv-fg: #eeeceb;      /* the panes' body text */
+  --tv-cur: #ff6a3d;     /* the prompt's block cursor, in the accent */
+  --tv-cur-ink: #1a0c06; /* dark ink on the orange cursor */
+
+  /* ---- the 16 colors ---- */
+  --ansi0: #141416;      /* black */
+  --ansi1: #ff485c;      /* red: the look's hot red */
+  --ansi2: #3fd6a8;      /* green: the look's teal */
+  --ansi3: #ffb25c;      /* yellow: the look's amber */
+  --ansi4: #3aa0ff;      /* blue */
+  --ansi5: #9a7bff;      /* magenta: the look's violet */
+  --ansi6: #59e1e3;      /* cyan: Tern's dark-celestial value, as measured */
+  --ansi7: #cfc9c4;      /* white: the second text */
+  --ansi8: #aaa49f;      /* bright black: the muted text over glass */
+  --ansi9: #ff7a8a;      /* bright red */
+  --ansi10: #3fdaa4;     /* bright green: Tern's dark-celestial value, as measured */
+  --ansi11: #ffd29a;     /* bright yellow */
+  --ansi12: #3fc4de;     /* bright blue: Tern's dark-celestial value, as measured */
+  --ansi13: #f075b5;     /* bright magenta: Tern's dark-celestial value, as measured */
+  --ansi14: #6be4e6;     /* bright cyan: Tern's dark-celestial value, as measured */
+  --ansi15: #f3efec;     /* bright white: the bright words of pane titles */
+
+  /* ---- the interface ---- */
+  --page: rgba(12, 12, 14, 0); /* the ground #0c0c0e, see-through (above) */
+  --accent: #ff6a3d;     /* the accent; frames.css's --look-accent holds the same value */
+  --ink: #ffffff;        /* the hairlines are white at .075 and .16 */
+  --t1: #eeeceb;         /* the first text */
+  --t2: #cfc9c4;         /* the second text */
+  --t3: #9d9893;         /* the dim words and labels */
+  --t4: #aaa49f;         /* the muted text over glass */
+  --ok: #ff8a4c;         /* the look's "ok" orange */
+  --bad: #ff485c;        /* the hot red */
+  --warn: #ffb25c;       /* the amber */
+}

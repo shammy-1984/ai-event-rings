@@ -1,0 +1,927 @@
+{
+  "about": "Every internal Tern selector the plugin's sheets use, with the part it draws, the state to open before counting its matches (`when`), and what a person sees if Tern renames it (`fallback`). A test counts each one's matches after a Tern update and names the part that broke. Read on Tern 0.9.26 (6a1aeb9).",
+  "tern": "0.9.26 (6a1aeb9)",
+  "selectors": [
+    {
+      "selector": ".tn-stage > section.tn-pane",
+      "query": ".tn-stage > section.tn-pane",
+      "file": "frames.css",
+      "part": "pane frame: cut corners, the frame line in --look-frame, the cut edges",
+      "when": "plain",
+      "fallback": "Tern's own pane frame (dark-celestial's rounded card) with the theme file's colors"
+    },
+    {
+      "selector": ".tn-stage > section.tn-pane > .tn-body",
+      "query": ".tn-stage > section.tn-pane > .tn-body",
+      "file": "frames.css",
+      "part": "pane frame: square inner corners",
+      "when": "plain",
+      "fallback": "Tern's own rounded inner corner"
+    },
+    {
+      "selector": ".tn-stage > section.tn-pane .tv",
+      "query": ".tn-stage > section.tn-pane .tv",
+      "file": "frames.css",
+      "part": "pane frame: square terminal corners",
+      "when": "plain",
+      "fallback": "Tern's own rounded terminal corner"
+    },
+    {
+      "selector": ".tn-stage > section.tn-pane::after",
+      "query": ".tn-stage > section.tn-pane",
+      "file": "frames.css",
+      "part": "the amber brackets top right and bottom left, in --look-frame-corner when lit",
+      "when": "plain",
+      "fallback": "no bracket; the pane keeps Tern's own frame"
+    },
+    {
+      "selector": "nav#tabbar",
+      "query": "nav#tabbar",
+      "file": "frames.css",
+      "part": "the tab bar's glass ground and hairline",
+      "when": "plain",
+      "fallback": "Tern's own tab bar in the theme's --page and --t* colors"
+    },
+    {
+      "selector": "nav#tabbar .kit-tab",
+      "query": "nav#tabbar .kit-tab",
+      "file": "frames.css",
+      "part": "each tab's divider and spacing",
+      "when": "plain",
+      "fallback": "Tern's own tab pill"
+    },
+    {
+      "selector": "nav#tabbar .tn-session-tab",
+      "query": "nav#tabbar .tn-session-tab",
+      "file": "frames.css",
+      "part": "the session tab's divider and spacing",
+      "when": "plain",
+      "fallback": "Tern's own session pill"
+    },
+    {
+      "selector": "nav#tabbar .kit-tab.on",
+      "query": "nav#tabbar .kit-tab.on",
+      "file": "frames.css",
+      "part": "the open tab's accent underline",
+      "when": "plain",
+      "fallback": "Tern's own open-tab pill in the theme's --accent"
+    },
+    {
+      "selector": "nav#tabbar .icon-btn",
+      "query": "nav#tabbar .icon-btn",
+      "file": "frames.css",
+      "part": "square tab bar buttons",
+      "when": "plain",
+      "fallback": "Tern's own rounded buttons"
+    },
+    {
+      "selector": "footer#widgetbar",
+      "query": "footer#widgetbar",
+      "file": "frames.css",
+      "part": "the widget bar's glass ground and hairline",
+      "when": "widgets",
+      "fallback": "Tern's own widget bar in the theme's colors"
+    },
+    {
+      "selector": "footer#widgetbar .wg",
+      "query": "footer#widgetbar .wg",
+      "file": "frames.css",
+      "part": "square widgets, labels in --t3",
+      "when": "widgets",
+      "fallback": "Tern's own widget look (widget_look)"
+    },
+    {
+      "selector": "footer#widgetbar :is(.wg-v, .wg-fig:not(.wg-disk-unit) > .wg-fig-v)",
+      "query": "footer#widgetbar :is(.wg-v, .wg-fig:not(.wg-disk-unit) > .wg-fig-v)",
+      "file": "frames.css",
+      "part": "widget values in --t1 (.wg-v on Tern 0.9.26, .wg-fig-v on 0.9.32)",
+      "when": "widgets",
+      "fallback": "Tern's own value color"
+    },
+    {
+      "selector": "footer#widgetbar .wg-memory-seg",
+      "query": "footer#widgetbar .wg-memory-seg",
+      "file": "frames.css",
+      "part": "the memory bar in --accent",
+      "when": "widgets",
+      "fallback": "Tern's own memory bar color"
+    },
+    {
+      "selector": ".tn-cmdk",
+      "query": ".tn-cmdk",
+      "file": "frames.css",
+      "part": "the palette in the look's sheet frame",
+      "when": "palette",
+      "fallback": "Tern's own palette in the theme's colors"
+    },
+    {
+      "selector": "#inbox",
+      "query": "#inbox",
+      "file": "frames.css",
+      "part": "the inbox in the look's sheet frame",
+      "when": "inbox",
+      "fallback": "Tern's own inbox popover in the theme's colors"
+    },
+    {
+      "selector": ".pf.sheet",
+      "query": ".pf.sheet",
+      "file": "frames.css",
+      "part": "Settings in the look's sheet frame; placed and sized by the window, its foot 24 px above the widget bar",
+      "when": "settings",
+      "fallback": "Tern's own Settings sheet in the theme's colors"
+    },
+    {
+      "selector": "#carly .cy-pill",
+      "query": "#carly .cy-pill",
+      "file": "frames.css",
+      "part": "Carly's prompt in the look's sheet frame",
+      "when": "carly",
+      "fallback": "Tern's own Carly pill"
+    },
+    {
+      "selector": "#carly .cy-card",
+      "query": "#carly .cy-card",
+      "file": "frames.css",
+      "part": "Carly's answer card in the look's sheet frame",
+      "when": "carly",
+      "fallback": "Tern's own Carly card"
+    },
+    {
+      "selector": ".mdl-alert",
+      "query": ".mdl-alert",
+      "file": "frames.css",
+      "part": "Tern's close question in the look's sheet frame",
+      "when": "close",
+      "fallback": "Tern's own question dialog in the theme's colors"
+    },
+    {
+      "selector": ".tn-cmdk::before",
+      "query": ".tn-cmdk",
+      "file": "frames.css",
+      "part": "the palette's cut ground, its 1 px line and cut edges",
+      "when": "palette",
+      "fallback": "no ground: the palette's words over the scrim, square, with its shadow"
+    },
+    {
+      "selector": "#inbox::before",
+      "query": "#inbox",
+      "file": "frames.css",
+      "part": "the inbox's cut ground, its 1 px line and cut edges",
+      "when": "inbox",
+      "fallback": "no ground: the inbox's words over the panes, square, with its shadow"
+    },
+    {
+      "selector": ".pf.sheet::before",
+      "query": ".pf.sheet",
+      "file": "frames.css",
+      "part": "Settings' cut ground, its 1 px line and cut edges",
+      "when": "settings",
+      "fallback": "no ground: Settings' words over the scrim, square, with its shadow"
+    },
+    {
+      "selector": "#carly .cy-pill::before",
+      "query": "#carly .cy-pill",
+      "file": "frames.css",
+      "part": "Carly's pill's cut ground, its 1 px line and cut edges",
+      "when": "carly",
+      "fallback": "no ground: the pill's words over the panes, square, with its shadow"
+    },
+    {
+      "selector": "#carly .cy-card::before",
+      "query": "#carly .cy-card",
+      "file": "frames.css",
+      "part": "Carly's card's cut ground, its 1 px line and cut edges",
+      "when": "carly",
+      "fallback": "no ground: the card's words over the panes, square, with its shadow"
+    },
+    {
+      "selector": ".mdl-alert::before",
+      "query": ".mdl-alert",
+      "file": "frames.css",
+      "part": "the close question's cut ground, its 1 px line and cut edges",
+      "when": "close",
+      "fallback": "no ground: the question's words over the scrim, square, with its shadow"
+    },
+    {
+      "selector": ".tn-cmdk::after",
+      "query": ".tn-cmdk",
+      "file": "frames.css",
+      "part": "the palette's amber bracket",
+      "when": "palette",
+      "fallback": "no bracket"
+    },
+    {
+      "selector": "#inbox::after",
+      "query": "#inbox",
+      "file": "frames.css",
+      "part": "the inbox's amber bracket",
+      "when": "inbox",
+      "fallback": "no bracket"
+    },
+    {
+      "selector": ".pf.sheet::after",
+      "query": ".pf.sheet",
+      "file": "frames.css",
+      "part": "Settings' amber bracket",
+      "when": "settings",
+      "fallback": "no bracket"
+    },
+    {
+      "selector": ".mdl-alert::after",
+      "query": ".mdl-alert",
+      "file": "frames.css",
+      "part": "the close question's amber bracket",
+      "when": "close",
+      "fallback": "no bracket"
+    },
+    {
+      "selector": "#carly .cy-pill::after",
+      "query": "#carly .cy-pill",
+      "file": "frames.css",
+      "part": "Carly's amber bracket",
+      "when": "carly",
+      "fallback": "no bracket"
+    },
+    {
+      "selector": ".tn-cmdk .ck-item.sel",
+      "query": ".tn-cmdk .ck-item.sel",
+      "file": "frames.css",
+      "part": "the palette's picked row in --accent",
+      "when": "palette",
+      "fallback": "Tern's own picked row in the theme's --accent"
+    },
+    {
+      "selector": "#inbox .sel",
+      "query": "#inbox .sel",
+      "file": "frames.css",
+      "part": "the inbox's picked entry in --accent",
+      "when": "inbox",
+      "fallback": "Tern's own picked entry",
+      "may_be_absent": "an empty inbox has no picked entry"
+    },
+    {
+      "selector": "#inbox [aria-selected=\"true\"]",
+      "query": "#inbox [aria-selected=\"true\"]",
+      "file": "frames.css",
+      "part": "the inbox's picked entry in --accent",
+      "when": "inbox",
+      "fallback": "Tern's own picked entry",
+      "may_be_absent": "an empty inbox has no picked entry"
+    },
+    {
+      "selector": ".tn-cmdk .ck-item.sel .ck-label",
+      "query": ".tn-cmdk .ck-item.sel .ck-label",
+      "file": "frames.css",
+      "part": "the picked row's words in --accent",
+      "when": "palette",
+      "fallback": "Tern's own row words in --t1"
+    },
+    {
+      "selector": ".tn-cmdk .ck-item.sel::before",
+      "query": ".tn-cmdk .ck-item.sel",
+      "file": "frames.css",
+      "part": "Tern's picked-row stroke, one solid --accent",
+      "when": "palette",
+      "fallback": "Tern's own stroke in --grad (accent to amber, from :root)"
+    },
+    {
+      "selector": ".tn-cmdk .tn-pl-scope.on",
+      "query": ".tn-cmdk .tn-pl-scope.on",
+      "file": "frames.css",
+      "part": "the palette's open scope underlined in --accent",
+      "when": "palette",
+      "fallback": "Tern's own scope pill"
+    },
+    {
+      "selector": ".tn-cmdk .kbd",
+      "query": ".tn-cmdk .kbd",
+      "file": "frames.css",
+      "part": "square key caps in the palette",
+      "when": "palette",
+      "fallback": "Tern's own rounded key caps"
+    },
+    {
+      "selector": ":root:has(.pf.sheet.on) nav#tabbar .tb-prefs",
+      "query": ":root:has(.pf.sheet.on) nav#tabbar .tb-prefs",
+      "file": "frames.css",
+      "part": "the gear in --accent while Settings is open",
+      "when": "settings",
+      "fallback": "Tern's own gear color"
+    },
+    {
+      "selector": ".pf.sheet .pf-sec",
+      "query": ".pf.sheet .pf-sec",
+      "file": "frames.css",
+      "part": "square Settings sections",
+      "when": "settings",
+      "fallback": "Tern's own rounded sections"
+    },
+    {
+      "selector": ".pf.sheet .nav-row",
+      "query": ".pf.sheet .nav-row",
+      "file": "frames.css",
+      "part": "square Settings menu rows",
+      "when": "settings",
+      "fallback": "Tern's own rounded rows"
+    },
+    {
+      "selector": ".pf.sheet .nav-row.on",
+      "query": ".pf.sheet .nav-row.on",
+      "file": "frames.css",
+      "part": "Settings' open nav row in a warm ground with a 3 px accent edge",
+      "when": "settings",
+      "fallback": "Tern's own open row",
+      "may_be_absent": "the open page's row carries .on only on some Tern builds' first page"
+    },
+    {
+      "selector": "#carly.tn-carly",
+      "query": "#carly.tn-carly",
+      "file": "frames.css",
+      "part": "Carly's popup centered under the tab bar",
+      "when": "carly",
+      "fallback": "Tern's own place, top right of the pane"
+    },
+    {
+      "selector": ".mdl-alert .mdl-t",
+      "query": ".mdl-alert .mdl-t",
+      "file": "frames.css",
+      "part": "the question's title in --t1",
+      "when": "close",
+      "fallback": "Tern's own title color"
+    },
+    {
+      "selector": ".mdl-alert .fm-help",
+      "query": ".mdl-alert .fm-help",
+      "file": "frames.css",
+      "part": "the question's help line in --t2",
+      "when": "close",
+      "fallback": "Tern's own help color"
+    },
+    {
+      "selector": ".mdl-alert .tn-ask-msg",
+      "query": ".mdl-alert .tn-ask-msg",
+      "file": "frames.css",
+      "part": "the question's message in --t2",
+      "when": "close",
+      "fallback": "Tern's own message color"
+    },
+    {
+      "selector": ".mdl-alert .btn",
+      "query": ".mdl-alert .btn",
+      "file": "frames.css",
+      "part": "square question buttons",
+      "when": "close",
+      "fallback": "Tern's own rounded buttons"
+    },
+    {
+      "selector": ".mdl-alert .mdl-cancel",
+      "query": ".mdl-alert .mdl-cancel",
+      "file": "frames.css",
+      "part": "Cancel in the look's lit colors with the 8 px cut corner",
+      "when": "close",
+      "fallback": "Tern's own Cancel button"
+    },
+    {
+      "selector": ".mdl-alert .mdl-go",
+      "query": ".mdl-alert .mdl-go",
+      "file": "frames.css",
+      "part": "Close in the look's quiet colors with the 8 px cut corner",
+      "when": "close",
+      "fallback": "Tern's own Close button"
+    },
+    {
+      "selector": ":root:has(.tn-pane.on .tv-cursor:not(.hollow)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert))",
+      "query": ":root:has(.tn-pane.on .tv-cursor:not(.hollow)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert))",
+      "file": "frames.css",
+      "part": "solid dark: Tern in front with a terminal pane focused, unless one of Tern's sheets or popups is open",
+      "when": "front",
+      "fallback": "the frost stays: Tern's glass at glass 20"
+    },
+    {
+      "selector": ":root:has(.tn-pane.on):not(:has(.tn-pane.on .tv-cursor)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert))",
+      "query": ":root:has(.tn-pane.on):not(:has(.tn-pane.on .tv-cursor)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert))",
+      "file": "frames.css",
+      "part": "solid dark: a focused board, browser or Files pane, unless one of Tern's sheets or popups is open",
+      "when": "solid",
+      "fallback": "the frost stays: Tern's glass at glass 20"
+    },
+    {
+      "selector": ":root:has(.tn-pane.on .tv-cursor:not(.hollow)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert)) .tn-stage > section.tn-pane",
+      "query": ":root:has(.tn-pane.on .tv-cursor:not(.hollow)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert)) .tn-stage > section.tn-pane",
+      "file": "frames.css",
+      "part": "solid dark panes with Tern in front and a terminal pane focused, unless one of Tern's sheets or popups is open",
+      "when": "front",
+      "fallback": "the frost stays"
+    },
+    {
+      "selector": ":root:has(.tn-pane.on):not(:has(.tn-pane.on .tv-cursor)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert)) .tn-stage > section.tn-pane",
+      "query": ":root:has(.tn-pane.on):not(:has(.tn-pane.on .tv-cursor)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert)) .tn-stage > section.tn-pane",
+      "file": "frames.css",
+      "part": "solid dark panes with a board focused, unless one of Tern's sheets or popups is open",
+      "when": "solid",
+      "fallback": "the frost stays"
+    },
+    {
+      "selector": ":root:has(.tn-pane.on .tv-cursor:not(.hollow)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert)) nav#tabbar",
+      "query": ":root:has(.tn-pane.on .tv-cursor:not(.hollow)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert)) nav#tabbar",
+      "file": "frames.css",
+      "part": "solid dark tab bar with Tern in front and a terminal pane focused, unless one of Tern's sheets or popups is open",
+      "when": "front",
+      "fallback": "the frost stays"
+    },
+    {
+      "selector": ":root:has(.tn-pane.on):not(:has(.tn-pane.on .tv-cursor)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert)) nav#tabbar",
+      "query": ":root:has(.tn-pane.on):not(:has(.tn-pane.on .tv-cursor)):not(:has(.pf.sheet.on)):not(:has(#pal:not([hidden]))):not(:has(#pick:not([hidden]))):not(:has(#inbox)):not(:has(#carly:not([hidden]))):not(:has(.mdl-alert)) nav#tabbar",
+      "file": "frames.css",
+      "part": "solid dark tab bar with a board focused, unless one of Tern's sheets or popups is open",
+      "when": "solid",
+      "fallback": "the frost stays"
+    },
+    {
+      "selector": ".tn-stage > nav.ft.on",
+      "query": ".tn-stage > nav.ft.on",
+      "file": "frames.css",
+      "part": "Tern's Files drawer, while open, solid rgb(22, 22, 28) so its words read (opened with `ctl files show`)",
+      "when": "files",
+      "fallback": "Tern's own see-through drawer: the panes' text shows through it"
+    },
+    {
+      "selector": ".tn-stage > section.tn-pane:nth-of-type(K)",
+      "query": ".tn-stage > section.tn-pane:nth-of-type(1)",
+      "template": "K is the lit pane's place in cx.session:panes() over all tabs (nth-of-type counts every section child of .tn-stage across tabs); counted with K = 1",
+      "file": "frame.css",
+      "part": "the orange frame on the lit pane",
+      "when": "plain",
+      "fallback": "no orange frame: the pane keeps frames.css's own frame"
+    },
+    {
+      "selector": "section.tn-pane.look-lit",
+      "query": "section.tn-pane.look-lit",
+      "file": "frame.css",
+      "part": "the plugin's own mark on the lit pane (not Tern's)",
+      "when": "plain",
+      "fallback": "none: the class is the plugin's own",
+      "may_be_absent": "only a lit pane carries it, and no pane is lit in this count"
+    },
+    {
+      "selector": ".tn-stage > section.tn-pane:nth-of-type(K).multi:is(.on, .was):not(.headed) > .tn-body::before",
+      "query": ".tn-stage > section.tn-pane.multi:is(.on, .was):not(.headed) > .tn-body",
+      "template": "frame.css's focus-stroke rule on the lit pane, the mark written as :nth-of-type(K) (with .headed and .pip-focus as frames.css's own focus-stroke rows); counted without K",
+      "file": "frame.css",
+      "part": "Tern's focus stroke on the lit pane draws nothing, so the lit pane's top carries one warm row",
+      "when": "plain",
+      "fallback": "the stroke in the lit color: a second warm row under the lit pane's top frame line"
+    },
+    {
+      "selector": ".sf-main[data-surface=\"plugin.ai-event-rings.rings\"]",
+      "query": ".sf-main[data-surface=\"plugin.ai-event-rings.rings\"]",
+      "file": "rings.css",
+      "part": "the rings tab's surface root: Tern's main surface region carrying the plugin's surface id",
+      "when": "rings",
+      "fallback": "the rings tab draws on Tern's own surface ground, not the look's"
+    },
+    {
+      "selector": "[data-surface=\"plugin.ai-event-rings.rings\"]",
+      "query": "[data-surface=\"plugin.ai-event-rings.rings\"]",
+      "file": "rings.css",
+      "part": "the scope every rings.css rule hangs on: Tern's data-surface attribute set to the rings surface id",
+      "when": "rings",
+      "fallback": "none of rings.css applies: the rings tab draws in Tern's own surface style"
+    },
+    {
+      "selector": "[data-surface=\"plugin.ai-event-rings.rings\"] .rk-desk-art > .sf-image",
+      "query": "[data-surface=\"plugin.ai-event-rings.rings\"] .rk-desk-art > .sf-image",
+      "file": "rings.css",
+      "part": "Tern's image wrapper around the desk drawing",
+      "when": "rings",
+      "fallback": "the desk drawing keeps Tern's own image box size and place"
+    },
+    {
+      "selector": "[data-surface=\"plugin.ai-event-rings.rings\"] .rk-phone-art > .sf-image",
+      "query": "[data-surface=\"plugin.ai-event-rings.rings\"] .rk-phone-art > .sf-image",
+      "file": "rings.css",
+      "part": "Tern's image wrapper around the phone drawing",
+      "when": "rings",
+      "fallback": "the phone drawing keeps Tern's own image box size and place",
+      "may_be_absent": "the phone drawing shows only at phone width (rk-narrow); at the desk's width it is hidden, and ctl tree counts only drawn nodes"
+    },
+    {
+      "selector": "[data-surface=\"plugin.ai-event-rings.rings\"] .rk-small > .sf-image",
+      "query": "[data-surface=\"plugin.ai-event-rings.rings\"] .rk-small > .sf-image",
+      "file": "rings.css",
+      "part": "Tern's image wrapper around each small box's drawing",
+      "when": "rings",
+      "fallback": "the small boxes' drawings keep Tern's own image box size"
+    },
+    {
+      "selector": "[data-surface=\"plugin.ai-event-rings.rings\"] .rk-vit-body > .sf-image",
+      "query": "[data-surface=\"plugin.ai-event-rings.rings\"] .rk-vit-body > .sf-image",
+      "file": "rings.css",
+      "part": "Tern's image wrapper around the vitals drawing",
+      "when": "rings",
+      "fallback": "the vitals drawing keeps Tern's own image box size"
+    },
+    {
+      "selector": "[data-surface=\"plugin.ai-event-rings.rings\"] .rk-keybox > .sf-image",
+      "query": "[data-surface=\"plugin.ai-event-rings.rings\"] .rk-keybox > .sf-image",
+      "file": "rings.css",
+      "part": "Tern's image wrapper around the key's drawing under the rings",
+      "when": "rings",
+      "fallback": "the key's drawing keeps Tern's own image box size, so the key may not fill the rings' pane width"
+    },
+    {
+      "selector": "[data-surface=\"plugin.ai-event-rings.rings\"] .sf-img-svg.rk-keysvg",
+      "query": "[data-surface=\"plugin.ai-event-rings.rings\"] .sf-img-svg.rk-keysvg",
+      "file": "rings.css",
+      "part": "Tern's svg image element of the key's drawing under the rings",
+      "when": "rings",
+      "fallback": "the key's drawing is sized from its viewBox by Tern, not to the pane's width"
+    },
+    {
+      "selector": "[data-surface=\"plugin.ai-event-rings.rings\"] .rk-fly > .sf-image",
+      "query": "[data-surface=\"plugin.ai-event-rings.rings\"] .rk-fly > .sf-image",
+      "file": "rings.css",
+      "part": "Tern's image wrapper around the traces' drawing, the layer over the whole rings tab",
+      "when": "rings",
+      "fallback": "the traces' drawing keeps Tern's own image box size, so a trace lands off its tick or off the list's top line"
+    },
+    {
+      "selector": "[data-surface=\"plugin.ai-event-rings.rings\"] .sf-img-svg.rk-flysvg",
+      "query": "[data-surface=\"plugin.ai-event-rings.rings\"] .sf-img-svg.rk-flysvg",
+      "file": "rings.css",
+      "part": "Tern's svg image element of the traces' drawing over the whole rings tab",
+      "when": "rings",
+      "fallback": "the traces' drawing is sized from its viewBox by Tern, not to the tab's size"
+    },
+    {
+      "selector": "[data-surface=\"plugin.ai-event-rings.rings\"] .sf-img-svg.rk-svg",
+      "query": "[data-surface=\"plugin.ai-event-rings.rings\"] .sf-img-svg.rk-svg",
+      "file": "rings.css",
+      "part": "Tern's svg image element of the ring drawings",
+      "when": "rings",
+      "fallback": "the ring drawings keep Tern's own svg sizing"
+    },
+    {
+      "selector": "[data-surface=\"plugin.ai-event-rings.rings\"] .sf-img-svg.rk-vitals",
+      "query": "[data-surface=\"plugin.ai-event-rings.rings\"] .sf-img-svg.rk-vitals",
+      "file": "rings.css",
+      "part": "Tern's svg image element of the vitals drawing",
+      "when": "rings",
+      "fallback": "the vitals drawing keeps Tern's own svg sizing"
+    },
+    {
+      "selector": "[data-surface=\"plugin.ai-event-rings.rings\"] .rk-fold .rk-vit-body > .sf-image",
+      "query": "[data-surface=\"plugin.ai-event-rings.rings\"] .rk-fold .rk-vit-body > .sf-image",
+      "file": "rings.css",
+      "part": "Tern's image wrapper around the folded phone's vitals, its height from the drawing",
+      "when": "rings",
+      "fallback": "the folded vitals keep the box's height, the column centered in it",
+      "may_be_absent": "only the folded phone's width (below 72 cells) carries rk-fold; the drives open the rings tab at the desk's width"
+    },
+    {
+      "selector": "[data-surface=\"plugin.ai-event-rings.rings\"] .rk-fold .sf-img-svg.rk-vitals",
+      "query": "[data-surface=\"plugin.ai-event-rings.rings\"] .rk-fold .sf-img-svg.rk-vitals",
+      "file": "rings.css",
+      "part": "Tern's svg image element of the folded phone's vitals, the full width with its height from the viewBox",
+      "when": "rings",
+      "fallback": "the folded vitals keep the box's height, the column centered in it",
+      "may_be_absent": "only the folded phone's width (below 72 cells) carries rk-fold; the drives open the rings tab at the desk's width"
+    },
+    {
+      "selector": "[data-surface=\"plugin.ai-event-rings.rings\"] .sf-img-svg.rk-heat",
+      "query": "[data-surface=\"plugin.ai-event-rings.rings\"] .sf-img-svg.rk-heat",
+      "file": "rings.css",
+      "part": "Tern's svg image element of the heat map",
+      "when": "rings",
+      "fallback": "the heat map keeps Tern's own svg sizing"
+    },
+    {
+      "selector": "[data-surface=\"plugin.ai-event-rings.rings\"] .sf-img-svg.rk-hist",
+      "query": "[data-surface=\"plugin.ai-event-rings.rings\"] .sf-img-svg.rk-hist",
+      "file": "rings.css",
+      "part": "Tern's svg image element of the history chart",
+      "when": "rings",
+      "fallback": "the history chart keeps Tern's own svg sizing"
+    },
+    {
+      "selector": ".tn-stage .tn-pane.multi:is(.on, .was):not(.headed) .tn-body::before",
+      "query": ".tn-stage .tn-pane.multi:is(.on, .was):not(.headed) .tn-body",
+      "file": "frames.css",
+      "part": "Tern's focus stroke along the focused pane's top, in the frame line's neutral (orange only on the lit pane)",
+      "when": "plain",
+      "fallback": "Tern's --grad, which the look sets accent to amber: the focused pane's top line warm"
+    },
+    {
+      "selector": ".tn-stage .tn-pane.headed.multi:is(.on, .was) .tn-head::before",
+      "query": ".tn-stage .tn-pane.headed.multi:is(.on, .was) .tn-head",
+      "file": "frames.css",
+      "part": "Tern's focus stroke on a headed pane's head, in the frame line's neutral",
+      "when": "plain",
+      "fallback": "Tern's --grad: a warm line on a headed pane's head",
+      "may_be_absent": "Tern draws a pane's head only on a headed pane; the spare runs with heads never (html.tn-heads-never), and only a board's own head shows; no headed pane is focused in the plain state"
+    },
+    {
+      "selector": ".tn-pane.pip-focus .tn-head::before",
+      "query": ".tn-pane.pip-focus .tn-head",
+      "file": "frames.css",
+      "part": "Tern's focus stroke on a picture-in-picture pane's head, in the frame line's neutral",
+      "when": "plain",
+      "fallback": "Tern's --grad: a warm line on a picture-in-picture head",
+      "may_be_absent": "only a picture-in-picture pane carries .pip-focus, and the count opens none"
+    },
+    {
+      "selector": ".pf.sheet > nav.pf-nav",
+      "query": ".pf.sheet > nav.pf-nav",
+      "file": "frames.css",
+      "part": "Settings' nav column at 230 px",
+      "when": "settings",
+      "fallback": "Tern's own nav width (212 px on a spare)"
+    },
+    {
+      "selector": ":root:is(:has(.pf.sheet.on), :has(#pal:not([hidden])), :has(#pick:not([hidden])), :has(#inbox), :has(#carly:not([hidden])), :has(.mdl-alert)) .tn-stage > section.tn-pane .tn-veil",
+      "query": ":root:is(:has(.pf.sheet.on), :has(#pal:not([hidden])), :has(#pick:not([hidden])), :has(#inbox), :has(#carly:not([hidden])), :has(.mdl-alert)) .tn-stage > section.tn-pane .tn-veil",
+      "file": "frames.css",
+      "part": "Tern's veil over each pane, off while one of its sheets is open, so the desk under it stays glass",
+      "when": "settings",
+      "fallback": "Tern's veil: every pane darkened under the sheet"
+    },
+    {
+      "selector": ":root:is(:has(.pf.sheet.on), :has(#pal:not([hidden])), :has(#pick:not([hidden])), :has(#inbox), :has(#carly:not([hidden])), :has(.mdl-alert)) .tn-stage > section.tn-pane .tn-head::after",
+      "query": ":root:is(:has(.pf.sheet.on), :has(#pal:not([hidden])), :has(#pick:not([hidden])), :has(#inbox), :has(#carly:not([hidden])), :has(.mdl-alert)) .tn-stage > section.tn-pane .tn-head",
+      "file": "frames.css",
+      "part": "Tern's veil over each pane's head, off while one of its sheets is open",
+      "when": "settings",
+      "fallback": "Tern's veil over a pane's head under the sheet",
+      "may_be_absent": "Tern draws a pane's head only on a headed pane; the spare runs with heads never (html.tn-heads-never), and only a board's own head shows"
+    },
+    {
+      "selector": ":root:has(#inbox)",
+      "query": ":root:has(#inbox)",
+      "file": "frames.css",
+      "part": "no scrim under the inbox: Tern's --modal-dim emptied on the page",
+      "when": "inbox",
+      "fallback": "Tern's scrim, at the look's .40 set above, under the inbox"
+    },
+    {
+      "selector": ":root:has(#inbox) body",
+      "query": ":root:has(#inbox) body",
+      "file": "frames.css",
+      "part": "the same, on body, where the look sets --modal-dim",
+      "when": "inbox",
+      "fallback": "as above"
+    },
+    {
+      "selector": ":root:has(#carly:not([hidden]))",
+      "query": ":root:has(#carly:not([hidden]))",
+      "file": "frames.css",
+      "part": "no scrim under Carly's popup: Tern's --modal-dim emptied on the page",
+      "when": "carly",
+      "fallback": "Tern's scrim, at the look's .40 set above, under Carly"
+    },
+    {
+      "selector": ":root:has(#carly:not([hidden])) body",
+      "query": ":root:has(#carly:not([hidden])) body",
+      "file": "frames.css",
+      "part": "the same, on body, where the look sets --modal-dim",
+      "when": "carly",
+      "fallback": "as above"
+    },
+    {
+      "selector": ".pf.sheet .pf-doc",
+      "query": ".pf.sheet .pf-doc",
+      "file": "frames.css",
+      "part": "Settings' content column, filling the sheet past the nav",
+      "when": "settings",
+      "fallback": "Tern's own column, 680 px centered"
+    },
+    {
+      "selector": ".pf.sheet .pf-head",
+      "query": ".pf.sheet .pf-head",
+      "file": "frames.css",
+      "part": "Settings' page title band, spanning the content column",
+      "when": "settings",
+      "fallback": "Tern's own title band, 32 px in"
+    },
+    {
+      "selector": ".pf.sheet .pf-sw",
+      "query": ".pf.sheet .pf-sw",
+      "file": "frames.css",
+      "part": "Tern's switches in Settings, square",
+      "when": "settings",
+      "fallback": "Tern's round switches in --accent-fill (the look's accent)"
+    },
+    {
+      "selector": ".pf.sheet .pf-sw .knob",
+      "query": ".pf.sheet .pf-sw .knob",
+      "file": "frames.css",
+      "part": "a switch's knob, 12 px square",
+      "when": "settings",
+      "fallback": "Tern's round white knob"
+    },
+    {
+      "selector": ".pf.sheet .pf-sw.on",
+      "query": ".pf.sheet .pf-sw.on",
+      "file": "frames.css",
+      "part": "a switch turned on, in the look's warm colors",
+      "when": "settings",
+      "fallback": "Tern's on switch in --accent-fill (the look's accent)"
+    },
+    {
+      "selector": ".pf.sheet .pf-sw.on .knob",
+      "query": ".pf.sheet .pf-sw.on .knob",
+      "file": "frames.css",
+      "part": "an on switch's knob, #ff8a5c at 21 px",
+      "when": "settings",
+      "fallback": "Tern's round white knob, right"
+    },
+    {
+      "selector": ".pf.sheet .pf-pick",
+      "query": ".pf.sheet .pf-pick",
+      "file": "frames.css",
+      "part": "Tern's pickers in Settings (the agent select), square",
+      "when": "agents",
+      "fallback": "Tern's own button-style picker"
+    },
+    {
+      "selector": ".pf.sheet .pf-pick .ico",
+      "query": ".pf.sheet .pf-pick .ico",
+      "file": "frames.css",
+      "part": "a picker's chevron in the look's warm color",
+      "when": "agents",
+      "fallback": "Tern's grey chevron"
+    },
+    {
+      "selector": ".pf.sheet .pf-in",
+      "query": ".pf.sheet .pf-in",
+      "file": "frames.css",
+      "part": "Tern's text fields in Settings, square with a warm line",
+      "when": "settings",
+      "fallback": "Tern's own rounded field"
+    },
+    {
+      "selector": ".pf.sheet .pf-search",
+      "query": ".pf.sheet .pf-search",
+      "file": "frames.css",
+      "part": "Settings' \"Search settings\" field in the nav, square as the other fields",
+      "when": "settings",
+      "fallback": "Tern's own rounded 8 px search box with its accent ring on focus"
+    },
+    {
+      "selector": ".pf.sheet .pf-doc .fld",
+      "query": ".pf.sheet .pf-doc .fld",
+      "file": "frames.css",
+      "part": "Tern's field boxes in Settings, square with a warm line",
+      "when": "settings",
+      "fallback": "Tern's own rounded field"
+    },
+    {
+      "selector": ".pf.sheet .pf-seg",
+      "query": ".pf.sheet .pf-seg",
+      "file": "frames.css",
+      "part": "Tern's segmented control (Split, Replace, New tab), square",
+      "when": "settings",
+      "fallback": "Tern's rounded control"
+    },
+    {
+      "selector": ".pf.sheet .pf-seg button",
+      "query": ".pf.sheet .pf-seg button",
+      "file": "frames.css",
+      "part": "a segment, square",
+      "when": "settings",
+      "fallback": "Tern's rounded segment"
+    },
+    {
+      "selector": ".pf.sheet .pf-rows",
+      "query": ".pf.sheet .pf-rows",
+      "file": "frames.css",
+      "part": "Settings' cards, square",
+      "when": "settings",
+      "fallback": "Tern's rounded cards"
+    },
+    {
+      "selector": ".pf.sheet .btn",
+      "query": ".pf.sheet .btn",
+      "file": "frames.css",
+      "part": "Settings' buttons, square",
+      "when": "settings",
+      "fallback": "Tern's rounded buttons"
+    },
+    {
+      "selector": ".pf.sheet .pp-field",
+      "query": ".pf.sheet .pp-field",
+      "file": "frames.css",
+      "part": "the Start folder row's gray group around the folder mark and the field, square as the other controls",
+      "when": "settings",
+      "fallback": "Tern's own rounded 7 px gray box around the folder mark and the field"
+    },
+    {
+      "selector": ".pf.sheet .pf-seg button.on",
+      "query": ".pf.sheet .pf-seg button.on",
+      "file": "frames.css",
+      "part": "the chosen segment in the open row's ground and the field's warm line",
+      "when": "settings",
+      "fallback": "Tern's raised neutral segment"
+    },
+    {
+      "selector": ".pf.sheet .pf-seg .mthumb",
+      "query": ".pf.sheet .pf-seg .mthumb",
+      "file": "frames.css",
+      "part": "Tern's sliding thumb under the chosen segment draws nothing: the chosen part is the button's own square ground and line",
+      "when": "settings",
+      "fallback": "Tern's round thumb shows inside the square line"
+    },
+    {
+      "selector": "#inbox .tn-ib-t",
+      "query": "#inbox .tn-ib-t",
+      "file": "frames.css",
+      "part": "the inbox's head in capitals, letter-spacing .12em",
+      "when": "inbox",
+      "fallback": "Tern's own letters and spacing in the inbox's head"
+    },
+    {
+      "selector": ".tn-cmdk .ck-group",
+      "query": ".tn-cmdk .ck-group",
+      "file": "frames.css",
+      "part": "the palette's group head in capitals, letter-spacing .12em",
+      "when": "palette",
+      "fallback": "Tern's own letters and spacing in the palette's group heads"
+    },
+    {
+      "selector": ".pf.sheet .pf-name",
+      "query": ".pf.sheet .pf-name",
+      "file": "frames.css",
+      "part": "Settings' own name over its nav in capitals, letter-spacing .12em",
+      "when": "settings",
+      "fallback": "Tern's own letters and spacing in Settings' name"
+    },
+    {
+      "selector": ".pf.sheet .pf-sec-t",
+      "query": ".pf.sheet .pf-sec-t",
+      "file": "frames.css",
+      "part": "a Settings section's head in capitals, letter-spacing .12em",
+      "when": "settings",
+      "fallback": "Tern's own letters and spacing in Settings' section heads"
+    },
+    {
+      "selector": ".tn-board .bd-lt",
+      "query": ".tn-board .bd-lt",
+      "file": "frames.css",
+      "part": "a board lane's name in capitals, letter-spacing .1em",
+      "when": "solid",
+      "fallback": "Tern's own letters and spacing in a lane's name",
+      "may_be_absent": "a board the palette opens on an empty file has no lane yet, so no lane name; a board with lanes draws them"
+    },
+    {
+      "selector": ".tn-board .bd-add-lane",
+      "query": ".tn-board .bd-add-lane",
+      "file": "frames.css",
+      "part": "the board's \"+ Add lane\" in capitals, letter-spacing .1em",
+      "when": "solid",
+      "fallback": "Tern's own letters and spacing on the add-lane button"
+    },
+    {
+      "selector": "aside#tn-drawer::after",
+      "query": "aside#tn-drawer",
+      "file": "frames.css",
+      "part": "the phone's session list: a warm ellipse behind its header, laid over the list blended lighten (read in Tern's phone shell at 420 CSS px)",
+      "when": "phone",
+      "fallback": "Tern's own flat session list ground, with no warm glow behind its header"
+    },
+    {
+      "selector": "aside#tn-drawer .dw-tab.on::after",
+      "query": "aside#tn-drawer .dw-tab.on",
+      "file": "frames.css",
+      "part": "the phone's selected session row: a corner bracket top right",
+      "when": "phone",
+      "fallback": "no corner bracket on the selected session row; its bar and ground stay in the accent (Tern's own --accent)"
+    },
+    {
+      "selector": "#tn-ph-win .tn-stage",
+      "query": "#tn-ph-win .tn-stage",
+      "file": "frames.css",
+      "part": "the phone's folded pane, inset 8 px from the screen's edge",
+      "when": "phone",
+      "fallback": "the folded pane runs edge to edge, as Tern draws it"
+    }
+  ],
+  "tokens": [
+    {
+      "token": "--a1",
+      "file": "frames.css",
+      "part": "Tern's own focus and picked-row gradient, accent to amber",
+      "fallback": "Tern's own blue (#44cfff to #3b6cff)"
+    },
+    {
+      "token": "--a2",
+      "file": "frames.css",
+      "part": "Tern's own focus and picked-row gradient, accent to amber",
+      "fallback": "Tern's own blue (#44cfff to #3b6cff)"
+    },
+    {
+      "token": "--grad",
+      "file": "frames.css",
+      "part": "Tern's own focus and picked-row gradient, accent to amber",
+      "fallback": "Tern's own blue (#44cfff to #3b6cff)"
+    }
+  ]
+}

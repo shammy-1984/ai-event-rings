@@ -1,0 +1,55 @@
+name: Report a problem
+description: Something in AI Event Rings for Tern does not work as the page says.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report this.
+        Please check that nothing you paste here is private: account names, drive names, machine names or paths with your name in them.
+        A security problem goes through the private road in SECURITY.md, never here.
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      description: The computer Tern runs on.
+      options:
+        - Windows
+        - Mac
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: tern-version
+    attributes:
+      label: Tern version
+      description: The version of Tern you run.
+      placeholder: "for example 0.9.43"
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: AI Event Rings version
+      description: The version of the plugin you installed.
+      placeholder: "for example 1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected to see.
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to see it again
+      description: The steps that lead to the problem, one per line.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log lines
+      description: |
+        The plugin writes its logs to its data folder, plugin-data/ai-event-rings inside Tern's own folder: the files ending in -log.txt.
+        Nothing is logged until your first choice on the setup page. If the page never opened, paste what it shows.
+        Paste only the lines about the problem, and read them first for anything private.
+      render: text
