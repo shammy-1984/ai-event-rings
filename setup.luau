@@ -37,7 +37,7 @@
 -- person's click: `parts`, `changes`, `rows`, `check`, `format`, and `check_listed` once a click
 -- has shown the daily check's line and its switch (the check is on until a click turns it off).
 -- Each choice sets the plugin up first (record.set_up_now: set-up.json, then doctor.json from the
--- host half's memory, then check_listed when the page has shown the Updates page), because no
+-- host half's memory, then check_listed when the page has shown the Setup or Updates page), because no
 -- file or store write lands while the plugin is not set up (record.luau's gate).
 -- One more writer of `rows`: the hidden command `add-rows` (the row action, near M.window), which
 -- adds reading rows a program of the person's own asks for, only while the plugin is set up.
@@ -118,6 +118,8 @@ local L = {
 	others_mixed = "Your other plugins: %d on and %d off. Each stays as it is.",
 	others_off = "Your other plugins: %d installed, none on. They stay as they are.",
 	never_off = "This plugin never turns another plugin off.",
+	check_line = "Once a day this plugin asks GitHub if a newer version exists. Its switch is on the"
+		.. " Updates page.",
 	turn_on = "Turn the look on",
 	is_on = "The look is on",
 	saved = "Your old values are saved.",
@@ -783,6 +785,8 @@ local function setup_page(state)
 		end
 		table.insert(rows, { id = "others", label = L.name_others, hint = words .. " " .. L.never_off })
 	end
+	-- the daily check's line: showing this page lists the check (see `lists` below)
+	table.insert(rows, { id = "check-line", label = L.name_check, hint = L.check_line })
 	local look = ready and look_state(f) or "off"
 	local on = look == "on"
 	local turn = { id = "turn-on", label = on and L.is_on or L.turn_on, hint = on and L.saved or nil,
@@ -1187,6 +1191,17 @@ local function set_up_now(state)
 	end
 end
 
+-- The daily check makes no request until a page has shown its line: Setup (the page setup opens
+-- on, which every person opens to turn the look on) and Updates both show it. Seeing a page is no
+-- choice, so it is kept in the page's memory and written at the person's first choice
+-- (set_up_now), and at once while the plugin is set up (the store's own gate keeps it out
+-- otherwise).
+local function show_listing(state)
+	if state.page ~= "setup" and state.page ~= "updates" then return end
+	state.listed = true
+	if kv("check_listed") ~= true then keep("check_listed", true) end
+end
+
 -- The page asks the window half to act: the ask file, then an open the window half claims. The
 -- ask carries the machine check's answer the host half keeps, so the window half has it with no
 -- doctor.json.
@@ -1376,13 +1391,7 @@ local function event(state, ev, cx)
 		if ev.act == "page" and (ev.value == "setup" or ev.value == "live" or ev.value == "updates") then
 			state.page = ev.value
 			state.editing = nil
-			-- the daily check makes no request until this page has shown its line and its switch;
-			-- seeing a page is no choice, so it is kept in the page's memory and written at the
-			-- person's first choice (set_up_now), and at once while the plugin is set up
-			if ev.value == "updates" then
-				state.listed = true
-				if kv("check_listed") ~= true then keep("check_listed", true) end
-			end
+			show_listing(state)
 			-- what "Add them" said belongs to that click; the add row's own hint stays
 			state.said_lines = nil
 		elseif ev.act == "check-again" then
@@ -1439,6 +1448,7 @@ function M.host(ctx)
 			if type(saved) == "table" and (saved.page == "live" or saved.page == "updates") then
 				state.page = saved.page
 			end
+			show_listing(state)
 			read_files(state)
 			return state
 		end,

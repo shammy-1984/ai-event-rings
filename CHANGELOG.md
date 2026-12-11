@@ -2,6 +2,10 @@
 
 Every version of AI Event Rings for Tern, newest first.
 
+## 1.0.1
+
+The daily check for a newer version now starts once the look is on, without opening Updates.
+
 ## 1.0.0
 
 The first public version.

@@ -4,7 +4,7 @@
     "mac": "0.9.44",
     "linux": "0.9.43"
   },
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "windows": {
     "look": {
       "status": "proven",
@@ -117,6 +117,23 @@
     "daily_check": {
       "status": "proven",
       "reason": "The daily check read a newer version from a stand-in and kept it."
+    }
+  },
+  "runs": {
+    "windows": {
+      "files": "8be867418394e7f21c466087662261d21b0b49f3928aaa12116c8e8538adeca2",
+      "date": "2026-12-11",
+      "missed": false
+    },
+    "mac": {
+      "files": "8be867418394e7f21c466087662261d21b0b49f3928aaa12116c8e8538adeca2",
+      "date": "2026-12-11",
+      "missed": false
+    },
+    "linux": {
+      "files": "8be867418394e7f21c466087662261d21b0b49f3928aaa12116c8e8538adeca2",
+      "date": "2026-12-11",
+      "missed": false
     }
   }
 }

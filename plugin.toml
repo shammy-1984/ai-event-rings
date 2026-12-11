@@ -1,7 +1,7 @@
 schema = 1
 id = "ai-event-rings"
 name = "AI Event Rings"
-version = "1.0.0"
+version = "1.0.1"
 description = "Live rings for your AI agents in Tern, with a look to match: glass panes and cut-corner frames."
 icon = "sparkle"
 host = "host.luau"
