@@ -27,8 +27,9 @@
 -- STOPS keyframe stops. traces.sheet() writes traces.css from these same numbers, so the sheet
 -- and the drawing cannot drift apart: a changed number means writing traces.css again with it.
 -- A redraw while a trace flies carries it on: each timing's delay is the trace's own delay less
--- age_ms (a negative delay), carried by timing classes (Tern reads no timing from an inline style
--- on SVG) and, beside them, the same as an inline style.
+-- age_ms (a negative delay), carried by timing classes alone. No trace carries an inline style:
+-- Tern's manual (0.9.45) says "An SVG blob with a `<style>` element or a `style` attribute
+-- instead draws as a separate picture".
 -- Traces are white and red only: red is a failed call.
 
 local M = {}
@@ -87,9 +88,9 @@ local function dot_class(kind, dash, dot)
 	return f("tc-%s-%d-%d", kind, dash, dot)
 end
 
--- Tern's SVG takes no animation timing from an inline style: a trace timed by its style alone
--- never moves. So every timing also rides on two classes, to the nearest 10 ms: tc-u<k>, a
--- duration of k x 10 ms;
+-- Tern's manual (0.9.45): "An SVG blob with a `<style>` element or a `style` attribute instead
+-- draws as a separate picture". So every timing rides on two classes alone, to the nearest
+-- 10 ms: tc-u<k>, a duration of k x 10 ms;
 -- tc-n<k> and tc-p<k>, a delay of -k x 10 and +k x 10 ms. Their ranges cover every flight: the
 -- shortest and longest durations, a delay back to the longest life, forward to the latest start.
 local U_MIN = floor(min(STREAK_MS, BEAM_MS, RIBBON_MS, SPARK_MIN, GLIDE_MS) / 10)
@@ -139,11 +140,9 @@ local function draws(seed)
 	end
 end
 
--- A trace's timing: its classes (the timing Tern reads) and the same numbers as an inline style
+-- A trace's timing: its class pair, and no inline style
 local function timing(dur, delay, age_ms)
-	return timing_classes(dur, delay - age_ms),
-		f(' style="animation-duration:%dms;animation-delay:%dms"', floor(dur + 0.5),
-			floor(delay - age_ms + 0.5))
+	return timing_classes(dur, delay - age_ms)
 end
 
 -- One trace: the curve p = { x0, y0, x1, y1, x2, y2 } (P0, the control P1, P2).
@@ -176,9 +175,9 @@ local function trace(kind, p, w, col, dur, delay, age_ms)
 	local speed = la
 	if kind ~= "bm" then speed = max(la, sqrt((ax + 2 * bx) ^ 2 + (ay + 2 * by) ^ 2)) end
 	local gap = 0.72 * K.tail / K.n / (K.dots - 1) * speed
-	local tc, tm = timing(dur, delay, age_ms)
+	local tc = timing(dur, delay, age_ms)
 	local out = {}
-	table.insert(out, f('<g class="%s %s"%s>', kind == "bm" and "tc-of" or "tc-o", tc, tm))
+	table.insert(out, f('<g class="%s %s">', kind == "bm" and "tc-of" or "tc-o", tc))
 	table.insert(out, f('<g transform="matrix(%.4f %.4f %.4f %.4f %.2f %.2f)">', ax, ay, bx, by, x0, y0))
 	for dash = 1, K.n do
 		local k = dash / K.n
@@ -197,8 +196,8 @@ local function trace(kind, p, w, col, dur, delay, age_ms)
 			halo = f('<circle r="%.2f" fill="%s" fill-opacity="%.2f"/>', r + K.glow[1], col, K.glow[2] * op)
 		end
 		for dot = 1, K.dots do
-			table.insert(out, f('<g class="tc-d %s %s"%s><g transform="%s">%s%s</g></g>',
-				dot_class(kind, dash, dot), tc, tm, inv, halo, mark))
+			table.insert(out, f('<g class="tc-d %s %s"><g transform="%s">%s%s</g></g>',
+				dot_class(kind, dash, dot), tc, inv, halo, mark))
 		end
 	end
 	table.insert(out, "</g></g>")

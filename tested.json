@@ -1,10 +1,10 @@
 {
   "tern_version": {
-    "windows": "0.9.40",
-    "mac": "0.9.44",
-    "linux": "0.9.43"
+    "windows": "0.9.58",
+    "mac": "0.9.58",
+    "linux": "0.9.45"
   },
-  "date": "2026-12-11",
+  "date": "2026-12-19",
   "windows": {
     "look": {
       "status": "proven",
@@ -23,8 +23,8 @@
       "reason": "A real Codex call wrote its start and end and ticked its ring."
     },
     "orange_frame": {
-      "status": "proven",
-      "reason": "A real Claude Code permission ask lit its pane's orange frame."
+      "status": "not_proven",
+      "reason": "The orange frame was not seen lit by a real ask in the last test run."
     },
     "vitals": {
       "status": "proven",
@@ -45,8 +45,8 @@
   },
   "mac": {
     "look": {
-      "status": "proven",
-      "reason": "The look turned on, and every setting it sets held, on a test copy of Tern."
+      "status": "not_proven",
+      "reason": "The look was not seen turning on whole in the last test run."
     },
     "rings_tab": {
       "status": "proven",
@@ -61,8 +61,8 @@
       "reason": "No test ran Codex on this system yet."
     },
     "orange_frame": {
-      "status": "proven",
-      "reason": "A real Claude Code permission ask lit its pane's orange frame."
+      "status": "not_proven",
+      "reason": "The orange frame was not seen lit by a real ask in the last test run."
     },
     "vitals": {
       "status": "proven",
@@ -121,19 +121,27 @@
   },
   "runs": {
     "windows": {
-      "files": "8be867418394e7f21c466087662261d21b0b49f3928aaa12116c8e8538adeca2",
-      "date": "2026-12-11",
-      "missed": false
+      "files": "a8f97b0e605ddca6976e66dbfaec23bafa309986f6554672772304e1a3ad4635",
+      "date": "2026-12-19",
+      "missed": false,
+      "red_parts": [
+        "orange_frame"
+      ]
     },
     "mac": {
-      "files": "8be867418394e7f21c466087662261d21b0b49f3928aaa12116c8e8538adeca2",
-      "date": "2026-12-11",
-      "missed": false
+      "files": "a8f97b0e605ddca6976e66dbfaec23bafa309986f6554672772304e1a3ad4635",
+      "date": "2026-12-19",
+      "missed": false,
+      "red_parts": [
+        "look",
+        "orange_frame"
+      ]
     },
     "linux": {
-      "files": "8be867418394e7f21c466087662261d21b0b49f3928aaa12116c8e8538adeca2",
-      "date": "2026-12-11",
-      "missed": false
+      "files": "a8f97b0e605ddca6976e66dbfaec23bafa309986f6554672772304e1a3ad4635",
+      "date": "2026-12-19",
+      "missed": false,
+      "red_parts": []
     }
   }
 }

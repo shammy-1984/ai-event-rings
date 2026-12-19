@@ -58,12 +58,12 @@ local REMOVE_LINE = "tern plugin remove ai-event-rings"
 -- (`changes`, by settings key, and `theme_file`); a click on a row writes each of its changes, and
 -- a row is on while none of its changes is false. So the record still gets one choice per key.
 local ROWS = {
-	{ id = "theme", short = "Theme", walk = "Copy the theme file into Tern's themes folder, and pick it.",
+	{ id = "theme", short = "Theme", hint = "Copy the theme file into Tern's themes folder, and pick it.",
 		keys = { "theme", "theme_dark", "theme_file" } },
 	{ id = "glass", short = "Glass",
-		walk = "See-through glass: three Tern settings (material, opacity, blur).",
+		hint = "See-through glass: three Tern settings (material, opacity, blur).",
 		keys = { "material", "opacity", "blur" } },
-	{ id = "font", short = "Font", walk = "Font: JetBrains Mono 15, in six Tern settings.",
+	{ id = "font", short = "Font", hint = "Font: JetBrains Mono 15, in six Tern settings.",
 		keys = { "font_family", "code_font", "ui_font", "font_size", "font_weight", "ui_font_size" } },
 }
 local THEME_ROW = ROWS[1]
@@ -209,7 +209,7 @@ local L = {
 	newer_none = "Your Tern is %s. This look was tested on %s. No part was proven on this system yet.",
 	head_check = "A newer version of the look",
 	check = "Ask GitHub once a day if a newer version exists.",
-	-- the daily check's two lines beside its switch: the newer version (the walk's words, the
+	-- the daily check's two lines beside its switch: the newer version (the page's own words, the
 	-- update line as the version module gives it) and when GitHub last answered
 	name_latest = "Newer version",
 	latest = "Version %s is out. To update, run: %s",
@@ -750,7 +750,7 @@ local function setup_page(state)
 			end
 			if #words > 0 then
 				table.insert(rows, { id = "tick:" .. row.id, label = row.short,
-					hint = row.walk .. " " .. table.concat(words, " "),
+					hint = row.hint .. " " .. table.concat(words, " "),
 					control = { k = "switch", on = row_on(state, row) } })
 			end
 		end
@@ -758,7 +758,7 @@ local function setup_page(state)
 	if not state.doctor then
 		table.insert(rows, { id = "font", label = L.name_font, hint = L.font_unknown })
 	elseif state.doctor.font ~= true then
-		-- the walk's no-font row, its switch off: there is no font change to make
+		-- the no-font row, its switch off: there is no font change to make
 		table.insert(rows, { id = "font", label = L.name_font, hint = L.font_none,
 			disabled = L.font_none, control = { k = "switch", on = false } })
 		table.insert(rows, { id = "font-page", label = L.name_font_page,
@@ -804,7 +804,7 @@ local function setup_page(state)
 	return sections, lines_after("turn", turn_lines(state, look))
 end
 
--- The lines box on Live parts: what the lines add and where (the walk's lines box), the two
+-- The lines box on Live parts: what the lines add and where, the two
 -- buttons, and the lines printed under them ("Show me the lines first", then what "Add them"
 -- did). Returns (rows, printed lines).
 local function lines_box(state)

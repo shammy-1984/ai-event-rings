@@ -61,7 +61,7 @@ local TEST_MARK = "vitals-test-mode"
 local NONE = "no reading yet"
 local READ_KINDS = { disk = true, share = true, gpu = true } -- the kinds the reader reads
 -- Why a row is hidden, or has no number, in plain words. A whole line is the row's name, then
--- one of these; the walk names the context row "This chat's context".
+-- one of these; the context row's name is "This chat's context".
 local WHY = {
 	own_line = "hidden, because your own status line stays.",
 	no_week = "hidden, this account reports no week limit.",

@@ -2,6 +2,12 @@
 
 Every version of AI Event Rings for Tern, newest first.
 
+## 1.0.2
+
+The streak, the beam and the ribbon draw and move again on Tern 0.9.45 and later: no drawing carries an inline style any more.
+
+Comments and one setting name no longer use the word walk.
+
 ## 1.0.1
 
 The daily check for a newer version now starts once the look is on, without opening Updates.

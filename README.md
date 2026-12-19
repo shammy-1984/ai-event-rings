@@ -67,17 +67,17 @@ Removed it before "Put everything back"? The settings and the added lines are st
 
 ## What a test proved
 
-Tested on Tern 0.9.40 on Windows, Tern 0.9.44 on a Mac, Tern 0.9.43 on Linux.
+Tested on Tern 0.9.58 on Windows, Tern 0.9.58 on a Mac, Tern 0.9.45 on Linux.
 
 <!-- The table below is written from tested.json by the page maker. Never edit it by hand. -->
 
 | Part | Windows | Mac | Linux |
 |---|---|---|---|
-| The look | proven | proven | proven |
+| The look | proven | not proven yet | proven |
 | The rings tab | proven | proven | proven |
 | The live events from Claude Code | proven | proven | proven |
 | The live events from Codex | proven | not proven yet | not proven yet |
-| The orange "asks you" frame | proven | proven | proven |
+| The orange "asks you" frame | not proven yet | not proven yet | proven |
 | The vitals | proven | proven | proven |
 | The setup page | proven | proven | proven |
 | "Put everything back" | proven | proven | proven |
@@ -87,7 +87,8 @@ Tested on Tern 0.9.40 on Windows, Tern 0.9.44 on a Mac, Tern 0.9.43 on Linux.
 
 "proven" means a test of that part passed on that system. "not proven yet" means no test of it has passed there yet.
 
-- On a Mac, 1 of 9 parts reads "not proven yet". If you use a Mac, please try it and post what you see on this page.
+- On Windows, 1 of 9 parts reads "not proven yet". If you use Windows, please try it and post what you see on this page.
+- On a Mac, 3 of 9 parts read "not proven yet". If you use a Mac, please try them and post what you see on this page.
 - On Linux, 1 of 9 parts reads "not proven yet". If you use Linux, please try it and post what you see on this page.
 
 ## What it runs, contacts and writes
